@@ -146,7 +146,7 @@ The `writeMatrix()` function controls the crosspoint switch:
 
 ```bash
 # Navigate to project directory
-cd "/Users/acwright/Developer/6502/Firmware/PS2 Keyboard Controller"
+cd "Firmware/PS2 Keyboard Controller"
 
 # Build for ATmega328P
 pio run -e atmega328p
@@ -161,6 +161,12 @@ pio run --target clean
 The compiled firmware will be located at:
 - `.pio/build/atmega328p/firmware.hex` (for ATmega328P)
 - `.pio/build/atmega328/firmware.hex` (for ATmega328)
+
+**The versions it is built with** are pinned in [`platformio.ini`](platformio.ini), and PlatformIO fetches them on the
+first build: the `atmelavr` platform 5.0.0, MiniCore 3.0.2 and AVR GCC 7.3.0, with CircularBuffer 1.4.0. The same sources and
+versions give the same `firmware.hex`, byte for byte. To prove that a change leaves the firmware alone, such as a
+corrected comment, keep a copy of `.pio/build/atmega328p/firmware.hex` from before it, build again, and compare the two
+with `cmp`. If they differ, test the new build on the board.
 
 ### Build Environments
 

@@ -10,7 +10,7 @@ The **COB** (Computer on a Backplane) is a 65C02 computer built from cards: the 
 the storage and the serial port are each a card in a backplane's slots, so you fit only what you want and can design
 cards of your own. It runs the family's BIOS and BASIC.
 
-**[Website](https://ac6502.org/cob)** · **[Docs](https://docs.ac6502.org/family/cob)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
+**[Website](https://ac6502.org/cob)** · **[Docs](https://docs.ac6502.org/cob)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
 
 ## What's on the boards
 
@@ -115,7 +115,7 @@ Each revision carries one of three labels:
 6. **House it,** if you like: the base plate, the tops, the helpers' enclosures, the printed parts and the keycap
    legends are in [CAD/README.md](CAD/README.md).
 
-Then start with [the COB in the docs](https://docs.ac6502.org/family/cob).
+Then start with [the COB in the docs](https://docs.ac6502.org/cob).
 
 ## More in this repository
 
@@ -131,8 +131,7 @@ Then start with [the COB in the docs](https://docs.ac6502.org/family/cob).
 - **[Docs/CONTRIBUTING.md](Docs/CONTRIBUTING.md):** changing a board or a data file, the files the tools write,
   and the checks to run.
 
-AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org) and
-[the family in the docs](https://docs.ac6502.org/family/).
+AC6502 is a family of five 65C02 computers: see [ac6502.org](https://ac6502.org).
 
 ## License
 

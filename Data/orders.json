@@ -182,16 +182,17 @@
  "never": [
   "COB|CPU Card Pro|1.1"
  ],
- "ordered": {
-  "COB|RTC Adapter|1.1": "JLCPCB order Y103, 2026-11-28 (PCBs only); not yet arrived"
+ "ordered": {},
+ "made_unchecked": {
+  "COB|RTC Adapter|1.1": "JLCPCB order Y103, 2026-11-28 (PCBs only), made and on hand (owner, 2026-12-14); JLCPCB's copy of its files can't be downloaded, so it isn't compared"
  },
- "made_unchecked": {},
  "notes": {
   "COB|Keyboard Encoder Helper|1.0": "to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md",
   "COB|CPU Card Pro|1.1": "title block credits bahamutkotd, who contributed",
   "COB|Backplane Pro|1.0": "the board's silk says 6502 BACKPLANE, its name when ordered"
  },
  "tested": {
+  "COB|RTC Adapter|1.1": "Not yet",
   "COB|Backplane Helper|1.0": "Yes",
   "COB|Mega Helper|1.0": "Yes",
   "COB|Memory Card|1.0": "Yes",
@@ -350,7 +351,7 @@
   ],
   "COB|RTC Adapter|1.1": [
    "Untested",
-   "A new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Not yet made"
+   "A new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Made, not yet assembled or tested"
   ]
  },
  "_replaced": "A made revision whose number a newer design took, by the owner's ruling. Each entry keeps the made boards' JLCPCB order, its date, the commit they were made from, and the last commit that holds the made files; the revision itself is drawn, in 'drawn'. The tools treat it as drawn; register.py names the made boards in its notes.",

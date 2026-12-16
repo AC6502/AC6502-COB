@@ -48,7 +48,7 @@ jumpered to take either from the cable, plugged into something that does not ass
 a dead board — no banner, no echo — until the line comes back. Ground is the default for exactly
 that reason.
 
-**`Hardware/VGA Card/`** — VGA 640×480 video output via Raspberry Pi Pico running [Pico9918](https://github.com/visrealm/pico9918) with TMS9918A-compatible graphics modes.
+**`Hardware/VGA Card/`** — VGA 640×480 video output via Raspberry Pi Pico running [Pico9918](https://github.com/visrealm/pico9918) with TMS9918A-compatible graphics modes. The pico9918's firmware has to be v1.0.3 or newer: see [Video card](../Firmware/README.md#video-card).
 
 **`Hardware/Video Card/`** — Composite video output via TMS9918A Video Display Processor with 16KB video RAM.
 

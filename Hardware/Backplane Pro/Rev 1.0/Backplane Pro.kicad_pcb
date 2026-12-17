@@ -16324,7 +16324,7 @@
 		(path "/58ce5880-8f37-44f3-aa5e-4bb3d3222a34")
 		(sheetname "Root")
 		(sheetfile "Backplane Pro.kicad_sch")
-		(attr through_hole)
+		(attr smd)
 		(fp_line
 			(start 2.25 -2.55)
 			(end -2.25 -2.55)

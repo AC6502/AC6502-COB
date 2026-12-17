@@ -76,7 +76,7 @@ that reason.
 
 **`Hardware/GPIO Breadboard Helper/`** — Breadboard interface adapter for the GPIO Card.
 
-**`Hardware/Joystick Helper/`** — Atari 2600-style dual joystick connector and interface board.
+**`Hardware/Joystick Helper/`** — One Atari 2600-style joystick port: a DB-9 (J2) wired to a GPIO port header (J1), with a 1k pull-up on each of its eight lines.
 
 **`Hardware/Clock Helper/`** — Manual clock control providing single-step, free-run, and halt modes for debugging real CPU systems.
 

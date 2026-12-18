@@ -18,71 +18,71 @@ Every revision of every board in this repository, and what is known about each. 
 
 **Holes** is how far the corner mounting holes sit from the board's edges. The standard is 6 mm, and 5 mm on the ACE Board, the ACE CF Adapter, the ACE SD Adapter and the Keyboard Helper. A dash means a card or cart, which has no corner holes.
 
-| Board | Rev | Status | Label | Order | Ordered | Made from | Tindie stock | Size (mm) | Holes | Top panel | Enclosure | Notes |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Backplane | 1.0 | Made, matches order | **Tested** | Y50 | 2024-07-03 | `3e494e3` | 3 | 100×100 | 6 mm | yes | — |  |
-| Backplane | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | — | 100×100 | 6 mm | yes | — |  |
-| Backplane Helper | 1.0 | Made, matches order | **Tested** | Y77 | 2025-12-02 | `4115600` | 3 | 50×100 | 6 mm | yes | — |  |
-| Backplane Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | — | 50×100 | 6 mm | yes | — |  |
-| Backplane Pro | 1.0 | Made, matches order | **Tested** | Y30 | 2024-04-30 | `305dab8` | 4 | 100×100 | 6 mm | yes | — | symbol has pins the footprint lacks: J2 shield pin; the board's silk says 6502 BACKPLANE, its name when ordered |
-| Backplane Pro | 1.1 | Drawn | **Proven design**: the tested boards made as Rev 1.1, with R5, a second pull-up on `RESB` beside the CPU Card's, left off. Nothing else changed |  |  |  | 4 | 100×100 | 6 mm | yes | — | replaces the boards made as Rev 1.1 (order Y93, 2026-06-21, made from `7486bd6`; their files are in `1b94d135`) |
-| Blinkenlights Card | 1.0 | Made, matches order | **Tested** | Y40 | 2024-06-08 | `7d050b0` | 4 | 100×57.62 | — | — | — |  |
-| Blinkenlights Card | 1.1 | Drawn | **Untested**: decoupling capacitors added, the RESB, IRQB and NMIB LEDs driven through inverters, every inverter a 74HC3G04, tracks rerouted, and the bare card edge |  |  |  | — | 100×57.62 | — | — | — |  |
-| Breadboard Helper | 1.0 | Made, matches order | **Tested** | Y39 | 2024-06-08 | `7d050b0` | 3 | 75×55 | — | — | — |  |
-| Breadboard Helper | 1.1 | Drawn | **Proven design**: J1 takes the box header's footprint, with the same holes, and the outline grows to hold it |  |  |  | — | 75×60 | — | — | — |  |
-| CPU Card | 1.0 | Made, matches order | **Tested** | Y18 | 2024-04-03 | `da975a6` | 4 | 100×57.62 | — | — | — |  |
-| CPU Card | 1.1 | Drawn | **Proven design**: 10k pull-ups, some tracks rerouted, silkscreen, the bare card edge |  |  |  | — | 100×57.62 | — | — | — |  |
-| CPU Card Pro | 1.1 | Never made | **Untested**: never made |  |  |  | — | 100×57.62 | — | — | — | title block credits bahamutkotd, who contributed |
-| Clock Card | 1.0 | Made, matches order | **Tested** | Y101 | 2026-11-02 | `ca9de28` | 4 | 100×57.62 | — | — | — |  |
-| Clock Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
-| Clock Helper | 1.0 | Made, matches order | **Tested** | Y74 | 2025-11-21 | `65a5e49` | 4 | 50×50 | 5.32–5.68 mm | yes | yes |  |
-| Clock Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 50×50 | 6 mm | yes | yes |  |
-| DB25 Helper | 1.0 | Made, matches order | **Tested** | Y65 | 2025-10-06 | `013b131` | 4 | 100×50 | 5.32–6.25 mm | yes | yes |  |
-| DB25 Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
-| GPIO Breadboard Helper | 1.0 | Made, matches order | **Tested** | Y57 | 2025-10-06 | `0dd90c8` | 4 | 58.83×55 | — | — | — |  |
-| GPIO Breadboard Helper | 1.1 | Drawn | **Proven design**: outline clean-up |  |  |  | — | 59×55 | — | — | — |  |
-| GPIO Card | 1.0 | Made, matches order | **Tested** | Y45 | 2024-06-19 | `390cb17` | 3 | 100×57.62 | — | — | — |  |
-| GPIO Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | — | 100×57.62 | — | — | — |  |
-| GPIO Helper | 1.0 | Made, matches order | **Tested** | Y66 | 2025-10-06 | `013b131` | 4 | 100×50 | 5.32–6.25 mm | yes | yes |  |
-| GPIO Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
-| Joystick Helper | 1.0 | Made, matches order | **Tested** | Y73 | 2025-11-16 | `4f73288` | 4 | 50×50 | 5.32–5.68 mm | yes | yes |  |
-| Joystick Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | — | 50×50 | 6 mm | yes | yes |  |
-| Keyboard Encoder Helper | 1.0 | Made, matches order | **Tested** | Y72 | 2025-11-14 | `4470a4f` | 4 | 100×50 | 5.32–6.25 mm | yes | yes | to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md |
-| Keyboard Encoder Helper | 1.1 | Drawn | **Proven design**: mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
-| Keyboard Helper | 1.0 | Made, matches order | **Tested** | Y70 | 2025-10-27 | `3b654ed` | 4 | 335×125 | 5 mm | — | yes |  |
-| Keyboard Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | — | 335×125 | 5 mm | — | yes |  |
-| LCD Card | 1.0 | Made, matches order | **Tested** | Y27 | 2024-04-22 | `f77fc20` | 4 | 100×57.62 | — | — | — |  |
-| LCD Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | — | 100×57.62 | — | — | — |  |
-| Mega Helper | 1.0 | Made, matches order | **Tested** | Y81 | 2026-01-10 | `affcc47` | 3 | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
-| Mega Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only |  |  |  | — | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
-| Memory Card | 1.0 | Made, matches order | **Tested** | Y20 | 2024-04-03 | `da975a6` | 4 | 100×57.62 | — | — | — |  |
-| Memory Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
-| PS2 Helper | 1.0 | Made, matches order | **Tested** | Y61 | 2025-10-06 | `0969243` | 4 | 100×50 | 5.32–6.25 mm | yes | yes |  |
-| PS2 Helper | 1.1 | Drawn | **Proven design**: resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
-| Prototype Card | 1.0 | Made, matches order | **Tested** | Y22 | 2024-04-03 | `da975a6` | 4 | 100×57.62 | — | — | — |  |
-| Prototype Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
-| RAM Card | 1.0 | Made, matches order | **Tested** | Y69 | 2025-10-28 | `9b9e95d` | 4 | 100×57.62 | — | — | — |  |
-| RAM Card | 1.1 | Drawn | **Proven design**: the ACE's banked-RAM circuit, tested as the ACE RAM Patch 1.1: a bank latch for each window and a diode chip select (BAT54s in the BAT85s' place). The window decode is Rev 1.0's, and the `LATCH EN` and `BANK ADDR` headers are gone. Tracks rerouted, with the decode check passing in every window |  |  |  | — | 100×57.62 | — | — | — |  |
-| RTC Adapter | 1.1 | Made, not compared | **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Made, not yet assembled or tested |  |  |  | 4 | 18.64×37.02 | — | — | — | JLCPCB order Y103, 2026-11-28 (PCBs only), made and on hand (owner, 2026-12-14); JLCPCB's copy of its files can't be downloaded, so it isn't compared |
-| RTC Card | 1.0 | Made, matches order | **Tested** | Y62 | 2025-10-06 | `0969243` | 4 | 100×57.62 | — | — | — |  |
-| RTC Card | 1.1 | Drawn | **Proven design**: the bare card edge, and JP2 and JP3 removed, wired as Rev 1.0 ships them. The DS1501 option at U1, with its crystal `Y1`, is untested |  |  |  | — | 100×57.62 | — | — | — |  |
-| Serial Card | 1.0 | Made, matches order | **Tested** | Y67 | 2025-10-06 | `013b131` | 3 | 100×57.62 | — | — | — |  |
-| Serial Card | 1.1 | Drawn | **Proven design**: silkscreen text and the bare card edge |  |  |  | — | 100×57.62 | — | — | — |  |
-| Serial Card Pro | 1.0 | Made, matches order | **Tested** | Y36 | 2024-05-20 | `ffafeba` | 4 | 100×57.62 | — | — | — |  |
-| Serial Card Pro | 1.1 | Drawn | **Proven design**: the DB-9 moved to KiCad's standard footprint (the same connector), tracks rerouted, silkscreen, the bare card edge |  |  |  | — | 100×57.62 | — | — | — |  |
-| Sound Card | 1.0 | Made, matches order | **Tested** | Y84 | 2026-01-13 | `3b4c7bb` | 4 | 100×57.62 | — | — | — |  |
-| Sound Card | 1.1 | Drawn | **Proven design**: silkscreen text, the bare card edge, and a second RCA jack on the same signal, as on the ACE |  |  |  | — | 100×57.62 | — | — | — |  |
-| Storage Card | 1.0 | Made, matches order | **Tested** | Y47 | 2024-06-22 | `b8f89eb` | 4 | 100×57.62 | — | — | — | copper drawn differently by today's KiCad, as recorded in audit.py |
-| Storage Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
-| Storage Card Pro | 1.1 | Drawn | **Untested**: redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (AC6502-ACE, 2026-12-09) |  |  |  | — | 100×57.62 | — | — | — |  |
-| VERA Helper | 1.0 | Made, matches order | **Tested** | Y71 | 2025-11-04 | `e74f44e` | 4 | 100×80 | 5.32–6.25 mm | — | — |  |
-| VERA Helper | 1.1 | Drawn | **Proven design**: mounting holes, capacitor pitch, JP2 ships open, JP1 and JP3 removed and wired as Rev 1.0 ships them |  |  |  | — | 100×80 | 6 mm | — | — |  |
-| VGA Card | 1.0 | Made, matches order | **Tested** | Y64 | 2025-10-06 | `0dd90c8` | 4 | 100×57.62 | — | — | — |  |
-| VGA Card | 1.1 | Drawn | **Proven design**: `A1` wired to the pico9918's `MODE1`, as on the tested ACE; JP1 open, so `/INT` passes only through D1, as the ACE's video card runs; `PHI2` wired to U3 as Rev 1.0 ships, with JP2 and JP3 gone. The pico9918 is turned around with its tracks rerouted, the notch and holes for its VGA adapter moved, and the card edge bare |  |  |  | — | 100×57.62 | — | — | — |  |
-| Video Card | 1.0 | Made, matches order | **Tested** | Y53 | 2024-07-09 | `f890f21` | 2 | 100×57.62 | — | — | — |  |
-| Video Card | 1.1 | Drawn | **Proven design**: JP7, a solder jumper, ships bridged (fine with a real TMS9918A's open-drain `/INT`), JP1–JP6 removed and wired as Rev 1.0 ships them, sockets, silkscreen, the bare card edge |  |  |  | — | 100×57.62 | — | — | — |  |
+| Board | Rev | Status | Label | Order | Ordered | Made from | Size (mm) | Holes | Top panel | Enclosure | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Backplane | 1.0 | Made, matches order | **Tested** | Y50 | 2024-07-03 | `3e494e3` | 100×100 | 6 mm | yes | — |  |
+| Backplane | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | 100×100 | 6 mm | yes | — |  |
+| Backplane Helper | 1.0 | Made, matches order | **Tested** | Y77 | 2025-12-02 | `4115600` | 50×100 | 6 mm | yes | — |  |
+| Backplane Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | 50×100 | 6 mm | yes | — |  |
+| Backplane Pro | 1.0 | Made, matches order | **Tested** | Y30 | 2024-04-30 | `305dab8` | 100×100 | 6 mm | yes | — | symbol has pins the footprint lacks: J2 shield pin; the board's silk says 6502 BACKPLANE, its name when ordered |
+| Backplane Pro | 1.1 | Drawn | **Proven design**: the tested boards made as Rev 1.1, with R5, a second pull-up on `RESB` beside the CPU Card's, left off. Nothing else changed |  |  |  | 100×100 | 6 mm | yes | — | replaces the boards made as Rev 1.1 (order Y93, 2026-06-21, made from `7486bd6`; their files are in `1b94d135`) |
+| Blinkenlights Card | 1.0 | Made, matches order | **Tested** | Y40 | 2024-06-08 | `7d050b0` | 100×57.62 | — | — | — |  |
+| Blinkenlights Card | 1.1 | Drawn | **Untested**: decoupling capacitors added, the RESB, IRQB and NMIB LEDs driven through inverters, every inverter a 74HC3G04, tracks rerouted, and the bare card edge |  |  |  | 100×57.62 | — | — | — |  |
+| Breadboard Helper | 1.0 | Made, matches order | **Tested** | Y39 | 2024-06-08 | `7d050b0` | 75×55 | — | — | — |  |
+| Breadboard Helper | 1.1 | Drawn | **Proven design**: J1 takes the box header's footprint, with the same holes, and the outline grows to hold it |  |  |  | 75×60 | — | — | — |  |
+| CPU Card | 1.0 | Made, matches order | **Tested** | Y18 | 2024-04-03 | `da975a6` | 100×57.62 | — | — | — |  |
+| CPU Card | 1.1 | Drawn | **Proven design**: 10k pull-ups, some tracks rerouted, silkscreen, the bare card edge |  |  |  | 100×57.62 | — | — | — |  |
+| CPU Card Pro | 1.1 | Never made | **Untested**: never made |  |  |  | 100×57.62 | — | — | — | title block credits bahamutkotd, who contributed |
+| Clock Card | 1.0 | Made, matches order | **Tested** | Y101 | 2026-11-02 | `ca9de28` | 100×57.62 | — | — | — |  |
+| Clock Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | 100×57.62 | — | — | — |  |
+| Clock Helper | 1.0 | Made, matches order | **Tested** | Y74 | 2025-11-21 | `65a5e49` | 50×50 | 5.32–5.68 mm | yes | yes |  |
+| Clock Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | 50×50 | 6 mm | yes | yes |  |
+| DB25 Helper | 1.0 | Made, matches order | **Tested** | Y65 | 2025-10-06 | `013b131` | 100×50 | 5.32–6.25 mm | yes | yes |  |
+| DB25 Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | 100×50 | 6 mm | yes | yes |  |
+| GPIO Breadboard Helper | 1.0 | Made, matches order | **Tested** | Y57 | 2025-10-06 | `0dd90c8` | 58.83×55 | — | — | — |  |
+| GPIO Breadboard Helper | 1.1 | Drawn | **Proven design**: outline clean-up |  |  |  | 59×55 | — | — | — |  |
+| GPIO Card | 1.0 | Made, matches order | **Tested** | Y45 | 2024-06-19 | `390cb17` | 100×57.62 | — | — | — |  |
+| GPIO Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | 100×57.62 | — | — | — |  |
+| GPIO Helper | 1.0 | Made, matches order | **Tested** | Y66 | 2025-10-06 | `013b131` | 100×50 | 5.32–6.25 mm | yes | yes |  |
+| GPIO Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | 100×50 | 6 mm | yes | yes |  |
+| Joystick Helper | 1.0 | Made, matches order | **Tested** | Y73 | 2025-11-16 | `4f73288` | 50×50 | 5.32–5.68 mm | yes | yes |  |
+| Joystick Helper | 1.1 | Drawn | **Proven design**: mounting holes moved to the standard, silkscreen |  |  |  | 50×50 | 6 mm | yes | yes |  |
+| Keyboard Encoder Helper | 1.0 | Made, matches order | **Tested** | Y72 | 2025-11-14 | `4470a4f` | 100×50 | 5.32–6.25 mm | yes | yes | to fit the COB plate, drill plate holes 9 and 21 out to 5 mm: see CAD/README.md |
+| Keyboard Encoder Helper | 1.1 | Drawn | **Proven design**: mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | 100×50 | 6 mm | yes | yes |  |
+| Keyboard Helper | 1.0 | Made, matches order | **Tested** | Y70 | 2025-10-27 | `3b654ed` | 335×125 | 5 mm | — | yes |  |
+| Keyboard Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed and the logo moved; silkscreen only |  |  |  | 335×125 | 5 mm | — | yes |  |
+| LCD Card | 1.0 | Made, matches order | **Tested** | Y27 | 2024-04-22 | `f77fc20` | 100×57.62 | — | — | — |  |
+| LCD Card | 1.1 | Drawn | **Proven design**: the bare card edge, and the silkscreen |  |  |  | 100×57.62 | — | — | — |  |
+| Mega Helper | 1.0 | Made, matches order | **Tested** | Y81 | 2026-01-10 | `affcc47` | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
+| Mega Helper | 1.1 | Drawn | **Proven design**: JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only |  |  |  | in footprint | — | — | — | symbol has pins the footprint lacks: Arduino header pins |
+| Memory Card | 1.0 | Made, matches order | **Tested** | Y20 | 2024-04-03 | `da975a6` | 100×57.62 | — | — | — |  |
+| Memory Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | 100×57.62 | — | — | — |  |
+| PS2 Helper | 1.0 | Made, matches order | **Tested** | Y61 | 2025-10-06 | `0969243` | 100×50 | 5.32–6.25 mm | yes | yes |  |
+| PS2 Helper | 1.1 | Drawn | **Proven design**: resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | 100×50 | 6 mm | yes | yes |  |
+| Prototype Card | 1.0 | Made, matches order | **Tested** | Y22 | 2024-04-03 | `da975a6` | 100×57.62 | — | — | — |  |
+| Prototype Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | 100×57.62 | — | — | — |  |
+| RAM Card | 1.0 | Made, matches order | **Tested** | Y69 | 2025-10-28 | `9b9e95d` | 100×57.62 | — | — | — |  |
+| RAM Card | 1.1 | Drawn | **Proven design**: the ACE's banked-RAM circuit, tested as the ACE RAM Patch 1.1: a bank latch for each window and a diode chip select (BAT54s in the BAT85s' place). The window decode is Rev 1.0's, and the `LATCH EN` and `BANK ADDR` headers are gone. Tracks rerouted, with the decode check passing in every window |  |  |  | 100×57.62 | — | — | — |  |
+| RTC Adapter | 1.1 | Made, not compared | **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Made, not yet assembled or tested |  |  |  | 18.64×37.02 | — | — | — | JLCPCB order Y103, 2026-11-28 (PCBs only), made and on hand (owner, 2026-12-14); JLCPCB's copy of its files can't be downloaded, so it isn't compared |
+| RTC Card | 1.0 | Made, matches order | **Tested** | Y62 | 2025-10-06 | `0969243` | 100×57.62 | — | — | — |  |
+| RTC Card | 1.1 | Drawn | **Proven design**: the bare card edge, and JP2 and JP3 removed, wired as Rev 1.0 ships them. The DS1501 option at U1, with its crystal `Y1`, is untested |  |  |  | 100×57.62 | — | — | — |  |
+| Serial Card | 1.0 | Made, matches order | **Tested** | Y67 | 2025-10-06 | `013b131` | 100×57.62 | — | — | — |  |
+| Serial Card | 1.1 | Drawn | **Proven design**: silkscreen text and the bare card edge |  |  |  | 100×57.62 | — | — | — |  |
+| Serial Card Pro | 1.0 | Made, matches order | **Tested** | Y36 | 2024-05-20 | `ffafeba` | 100×57.62 | — | — | — |  |
+| Serial Card Pro | 1.1 | Drawn | **Proven design**: the DB-9 moved to KiCad's standard footprint (the same connector), tracks rerouted, silkscreen, the bare card edge |  |  |  | 100×57.62 | — | — | — |  |
+| Sound Card | 1.0 | Made, matches order | **Tested** | Y84 | 2026-01-13 | `3b4c7bb` | 100×57.62 | — | — | — |  |
+| Sound Card | 1.1 | Drawn | **Proven design**: silkscreen text, the bare card edge, and a second RCA jack on the same signal, as on the ACE |  |  |  | 100×57.62 | — | — | — |  |
+| Storage Card | 1.0 | Made, matches order | **Tested** | Y47 | 2024-06-22 | `b8f89eb` | 100×57.62 | — | — | — | copper drawn differently by today's KiCad, as recorded in audit.py |
+| Storage Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | 100×57.62 | — | — | — |  |
+| Storage Card Pro | 1.1 | Drawn | **Untested**: redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (AC6502-ACE, 2026-12-09) |  |  |  | 100×57.62 | — | — | — |  |
+| VERA Helper | 1.0 | Made, matches order | **Tested** | Y71 | 2025-11-04 | `e74f44e` | 100×80 | 5.32–6.25 mm | — | — |  |
+| VERA Helper | 1.1 | Drawn | **Proven design**: mounting holes, capacitor pitch, JP2 ships open, JP1 and JP3 removed and wired as Rev 1.0 ships them |  |  |  | 100×80 | 6 mm | — | — |  |
+| VGA Card | 1.0 | Made, matches order | **Tested** | Y64 | 2025-10-06 | `0dd90c8` | 100×57.62 | — | — | — |  |
+| VGA Card | 1.1 | Drawn | **Proven design**: `A1` wired to the pico9918's `MODE1`, as on the tested ACE; JP1 open, so `/INT` passes only through D1, as the ACE's video card runs; `PHI2` wired to U3 as Rev 1.0 ships, with JP2 and JP3 gone. The pico9918 is turned around with its tracks rerouted, the notch and holes for its VGA adapter moved, and the card edge bare |  |  |  | 100×57.62 | — | — | — |  |
+| Video Card | 1.0 | Made, matches order | **Tested** | Y53 | 2024-07-09 | `f890f21` | 100×57.62 | — | — | — |  |
+| Video Card | 1.1 | Drawn | **Proven design**: JP7, a solder jumper, ships bridged (fine with a real TMS9918A's open-drain `/INT`), JP1–JP6 removed and wired as Rev 1.0 ships them, sockets, silkscreen, the bare card edge |  |  |  | 100×57.62 | — | — | — |  |
 
-JLCPCB's orders were checked on 2026-11-04: each production zip marked *Made, matches order* was compared byte for byte with JLCPCB's copy, and its PCB regenerated to the same copper, mask, outline and holes. Each time this table is written, every PCB is checked again against its production zip, for copper and drill holes. Tindie stock is each revision's stock in its computer's Tindie listing, from `Data/tindie.json`; a dash is a revision not on sale.
+JLCPCB's orders were checked on 2026-11-04: each production zip marked *Made, matches order* was compared byte for byte with JLCPCB's copy, and its PCB regenerated to the same copper, mask, outline and holes. Each time this table is written, every PCB is checked again against its production zip, for copper and drill holes.
 
 <!-- History: hand-written. forge keeps everything from here to the end. -->
 
@@ -116,7 +116,7 @@ What changed in each revision of each board, newest first. The table above has t
 
 ### Backplane
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Drawn so the family's boards end as one set of Rev 1.1s under one set of rules (owner, 2026-11-13). The circuit, parts, copper, holes and outline are Rev 1.0's.
 - JLCPCB's order-number marker, `JLCJLCJLCJLC`, is gone from the silkscreen, as from every revision not yet made: JLCPCB stopped printing order numbers in May 2026 and asks for the text not to be there.
@@ -125,11 +125,11 @@ What changed in each revision of each board, newest first. The table above has t
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Backplane/Rev 1.0/` and `Production/Backplane/Rev 1.0/` match the boards JLCPCB made (order Y50). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Backplane/Rev 1.0/` and `Production/Backplane/Rev 1.0/` match the boards JLCPCB made (order Y50). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Backplane Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Drawn so the family's boards end as one set of Rev 1.1s under one set of rules (owner, 2026-11-13). The circuit, parts, copper, holes and outline are Rev 1.0's.
 - JLCPCB's order-number marker, `JLCJLCJLCJLC`, is gone from the silkscreen, as from every revision not yet made: JLCPCB stopped printing order numbers in May 2026 and asks for the text not to be there.
@@ -138,7 +138,7 @@ What changed in each revision of each board, newest first. The table above has t
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Backplane Helper/Rev 1.0/` and `Production/Backplane Helper/Rev 1.0/` match the boards JLCPCB made (order Y77). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Backplane Helper/Rev 1.0/` and `Production/Backplane Helper/Rev 1.0/` match the boards JLCPCB made (order Y77). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Backplane Pro
 
@@ -152,17 +152,17 @@ The barrel jack (J1) goes straight to the power switch (SW1), as on the boards m
 
 The backplane carries no decoupling capacitors, as on the other backplanes: every card that plugs in has 100nF on each of its own chips.
 
-**The boards made as Rev 1.1** (order Y93, 2026-06-21) were built and tested, and are the boards on sale. Their files left `Hardware/Backplane Pro/Rev 1.1/` when the new design took the number: they are in git at commit `1b94d135`, with the production zip that is byte for byte what JLCPCB received (made from `7486bd6`). To build one, follow *Building a board made as Rev 1.1* in [BOM.md](BOM.md#build-notes).
+**The boards made as Rev 1.1** (order Y93, 2026-06-21) were built and tested. Their files left `Hardware/Backplane Pro/Rev 1.1/` when the new design took the number: they are in git at commit `1b94d135`, with the production zip that is byte for byte what JLCPCB received (made from `7486bd6`). To build one, follow *Building a board made as Rev 1.1* in [BOM.md](BOM.md#build-notes).
 
 #### Rev 1.0
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Backplane Pro/Rev 1.0/` and `Production/Backplane Pro/Rev 1.0/` match the boards JLCPCB made (order Y30). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Backplane Pro/Rev 1.0/` and `Production/Backplane Pro/Rev 1.0/` match the boards JLCPCB made (order Y30). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 - This board was called the Backplane when it was ordered, so its silkscreen says `6502 BACKPLANE`. Today's [Backplane](#backplane) is a different board, order Y50.
 - The PCB file was restored to that layout on 2026-11-04. A later edit only moved C8, C14, D1 and TP1 slightly, and Rev 1.1 is a full redesign, so that edit has no revision of its own. The schematic and BOM are today's, and they match this copper.
 
 ### Blinkenlights Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Adds `C1`–`C4`, 100nF decoupling capacitors, one beside each chip, with tracks rerouted to reach them. Every other chip in the family has one: it supplies the current the chip draws as its outputs switch, so the switching doesn't disturb the supply the other chips share. Rev 1.0 has no pads for them.
 - The silkscreen spells out `RESB`. Rev 1.0's says `RSB`.
@@ -174,11 +174,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Blinkenlights Card/Rev 1.0/` and `Production/Blinkenlights Card/Rev 1.0/` match the boards JLCPCB made (order Y40). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Blinkenlights Card/Rev 1.0/` and `Production/Blinkenlights Card/Rev 1.0/` match the boards JLCPCB made (order Y40). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Breadboard Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - J1 uses the `6502 Bus Connector` footprint, the box header that is fitted, in place of Rev 1.0's plain 2×20 pin header. The pads are in the same places, so the copper, mask and holes are Rev 1.0's.
 - The T's stem is 60 mm long, 5 mm longer than Rev 1.0's, and centered on J1, so the box header sits inside the board with 0.95 mm to spare at each end. On a Rev 1.0 built with one, the header runs 1.3 mm past the top of the board and 1.8 mm past the bottom, and its silkscreen outline is cut off at the edge. The corners keep their 5 mm radii, and the ground pours reach the new ends. No hole, pad or track moved.
@@ -186,19 +186,19 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Breadboard Helper/Rev 1.0/` and `Production/Breadboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y39). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Breadboard Helper/Rev 1.0/` and `Production/Breadboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y39). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 - The PCB file was restored to that layout on 2026-11-04. Later edits only changed pad shapes, when footprints were refreshed, so they don't make a Rev 1.1. The schematic and BOM are today's, and they match this copper.
 - This is a different board from the [GPIO Breadboard Helper](#gpio-breadboard-helper): this one breaks out the full 6502 bus, and that one breaks out a VIA's PORT A and PORT B.
 
 ### Clock Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 39 × 39 mm to 38 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/Clock Helper/` and `CAD/Tops/Clock Helper/`.
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Clock Helper/Rev 1.0/` and `Production/Clock Helper/Rev 1.0/` match the boards JLCPCB made (order Y74). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Clock Helper/Rev 1.0/` and `Production/Clock Helper/Rev 1.0/` match the boards JLCPCB made (order Y74). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Clock Card
 
@@ -218,7 +218,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 ### CPU Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Pull-up resistors R1–R6 changed from 1kΩ to 10kΩ. With a 1kΩ pull-up, a device that pulls `IRQB` low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for; every CPU board in the family uses 10kΩ.
 - Some tracks are rerouted, as a tidy-up: no part moved, and the circuit is Rev 1.0's.
@@ -227,7 +227,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/CPU Card/Rev 1.0/` and `Production/CPU Card/Rev 1.0/` match the boards JLCPCB made (order Y18). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/CPU Card/Rev 1.0/` and `Production/CPU Card/Rev 1.0/` match the boards JLCPCB made (order Y18). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### CPU Card Pro
 
@@ -239,7 +239,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 ### DB25 Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 88 × 39 mm to 88 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/DB25 Helper/` and `CAD/Tops/DB25 Helper/`.
 - The project's name is `DB25 Helper`. The order's Gerbers carry its old name, `GPIO DB25 Helper`.
@@ -247,11 +247,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/DB25 Helper/Rev 1.0/` and `Production/DB25 Helper/Rev 1.0/` match the boards JLCPCB made (order Y65). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/DB25 Helper/Rev 1.0/` and `Production/DB25 Helper/Rev 1.0/` match the boards JLCPCB made (order Y65). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### GPIO Breadboard Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The outline is redrawn true: 59 × 55 mm, with a 5 mm radius at every corner, so the board's size and corners are round numbers like the other helpers'. Rev 1.0's outline is 58.83 mm wide, its two right-hand corners have radii of 5.006 mm and 4.996 mm, and a 0.007 mm sliver of edge joins the lower one to the bottom edge. The right edge moves 0.17 mm outward. No track, pad or hole moved, and the ground pour is refilled to the new edge.
 - The board logo moved 0.07 mm right, so it is centered on the pin rows. That is the rule for both breadboard helpers (forge's `logos/standard.json`), and the Breadboard Helper 1.1 follows it too.
@@ -259,11 +259,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/GPIO Breadboard Helper/Rev 1.0/` and `Production/GPIO Breadboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y57). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/GPIO Breadboard Helper/Rev 1.0/` and `Production/GPIO Breadboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y57). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### GPIO Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 - The silkscreen's revision reads Rev 1.1. The circuit, parts, tracks and pads are Rev 1.0's.
@@ -271,22 +271,22 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/GPIO Card/Rev 1.0/` and `Production/GPIO Card/Rev 1.0/` match the boards JLCPCB made (order Y45). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/GPIO Card/Rev 1.0/` and `Production/GPIO Card/Rev 1.0/` match the boards JLCPCB made (order Y45). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### GPIO Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 88 × 39 mm to 88 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/GPIO Helper/` and `CAD/Tops/GPIO Helper/`.
 - The holes were trued on 2026-11-12, before any Rev 1.1 was made. As first drawn, the four corner holes sat 0.071 mm too near the top edge and 0.021 mm too near the left edge, and each moved by that much to sit exactly 6 mm from its two edges. The fifth hole, `H5`, moved 0.07 mm to sit exactly 19 mm from the left edge and 31.5 mm from the top edge; Rev 1.0 has it at 19.004 mm and 31.43 mm, which makes no difference to a screw in a plate hole. No track or pad moved, and the ground pours are refilled around the holes' new places.
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/GPIO Helper/Rev 1.0/` and `Production/GPIO Helper/Rev 1.0/` match the boards JLCPCB made (order Y66). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/GPIO Helper/Rev 1.0/` and `Production/GPIO Helper/Rev 1.0/` match the boards JLCPCB made (order Y66). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Joystick Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 39 × 39 mm to 38 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/Joystick Helper/` and `CAD/Tops/Joystick Helper/`. The holes' courtyards now overlap the courtyard of J2, the DB9 connector. That has been reviewed and is fine, so the project excludes it from DRC.
 - The silkscreen says `JOYSTICK` at `J2`, what the connector is for, where Rev 1.0's says `DB9 MALE`, what it is (owner, 2026-11-06).
@@ -294,11 +294,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Joystick Helper/Rev 1.0/` and `Production/Joystick Helper/Rev 1.0/` match the boards JLCPCB made (order Y73). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Joystick Helper/Rev 1.0/` and `Production/Joystick Helper/Rev 1.0/` match the boards JLCPCB made (order Y73). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Keyboard Encoder Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 88 × 39 mm to 88 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/Keyboard Encoder Helper/` and `CAD/Tops/Keyboard Encoder Helper/`.
 - The silkscreen says `ATmega1284` at `U1`, the part the parts list orders (ATMEGA1284-PU). Rev 1.0's says `ATmega1284-P`.
@@ -308,12 +308,12 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Keyboard Encoder Helper/Rev 1.0/` and `Production/Keyboard Encoder Helper/Rev 1.0/` match the boards JLCPCB made (order Y72). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Keyboard Encoder Helper/Rev 1.0/` and `Production/Keyboard Encoder Helper/Rev 1.0/` match the boards JLCPCB made (order Y72). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 - To mount it on the COB's base plate, two plate holes have to be drilled wider: see [CAD/README.md](CAD/README.md).
 
 ### Keyboard Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Drawn so the family's boards end as one set of Rev 1.1s under one set of rules (owner, 2026-11-13). The circuit, parts, copper, holes and outline are Rev 1.0's.
 - JLCPCB's order-number marker, `JLCJLCJLCJLC`, is gone from the silkscreen, as from every revision not yet made: JLCPCB stopped printing order numbers in May 2026 and asks for the text not to be there.
@@ -322,11 +322,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Keyboard Helper/Rev 1.0/` and `Production/Keyboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y70). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Keyboard Helper/Rev 1.0/` and `Production/Keyboard Helper/Rev 1.0/` match the boards JLCPCB made (order Y70). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### LCD Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The silkscreen's revision reads Rev 1.1. The circuit is Rev 1.0's, with `JP1` bridged as made: the W65C22N's interrupt output is open-drain, so the card works as shipped.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
@@ -334,11 +334,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/LCD Card/Rev 1.0/` and `Production/LCD Card/Rev 1.0/` match the boards JLCPCB made (order Y27). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/LCD Card/Rev 1.0/` and `Production/LCD Card/Rev 1.0/` match the boards JLCPCB made (order Y27). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Mega Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Drawn so the family's boards end as one set of Rev 1.1s under one set of rules (owner, 2026-11-13). The circuit, parts, copper, holes and outline are Rev 1.0's.
 - JLCPCB's order-number marker, `JLCJLCJLCJLC`, is gone from the silkscreen, as from every revision not yet made: JLCPCB stopped printing order numbers in May 2026 and asks for the text not to be there.
@@ -348,11 +348,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Mega Helper/Rev 1.0/` and `Production/Mega Helper/Rev 1.0/` match the boards JLCPCB made (order Y81). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Mega Helper/Rev 1.0/` and `Production/Mega Helper/Rev 1.0/` match the boards JLCPCB made (order Y81). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Memory Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.04 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 - The silkscreen's revision reads Rev 1.1.
@@ -361,23 +361,23 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Memory Card/Rev 1.0/` and `Production/Memory Card/Rev 1.0/` match the boards JLCPCB made (order Y20). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Memory Card/Rev 1.0/` and `Production/Memory Card/Rev 1.0/` match the boards JLCPCB made (order Y20). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 - The PCB file was restored to that layout on 2026-11-04. Later edits only changed pad shapes, when footprints were refreshed, so they don't make a Rev 1.1. The schematic and BOM are today's, and they match this copper.
 
 ### Prototype Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.06 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 - The silkscreen's revision reads Rev 1.1. Nothing else changed: the circuit, parts, tracks and pads are Rev 1.0's.
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Prototype Card/Rev 1.0/` and `Production/Prototype Card/Rev 1.0/` match the boards JLCPCB made (order Y22). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Prototype Card/Rev 1.0/` and `Production/Prototype Card/Rev 1.0/` match the boards JLCPCB made (order Y22). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### PS2 Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Stands the resistors `R2`–`R9` upright and moves them, with the tracks around them rerouted, for a tidier layout. The parts, their values and the circuit are Rev 1.0's.
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its plate holes, enclosure and top panel follow the same rule as the other boards'. The spacing goes from 88 × 39 mm to 88 × 38 mm. Each revision has its own enclosure and top panel, in `CAD/Enclosures/PS2 Helper/` and `CAD/Tops/PS2 Helper/`.
@@ -388,11 +388,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/PS2 Helper/Rev 1.0/` and `Production/PS2 Helper/Rev 1.0/` match the boards JLCPCB made (order Y61). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/PS2 Helper/Rev 1.0/` and `Production/PS2 Helper/Rev 1.0/` match the boards JLCPCB made (order Y61). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### RAM Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.04 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 - The ACE Board 1.1's banked-RAM circuit replaces Rev 1.0's. Rev 1.0 has one bank latch for both windows, so both always show the same bank. Rev 1.1 has two 74HC573s, U2 for window 0 and U9 for window 1, each with its outputs on only while its own window is selected, so each window has its own bank. Each latch loads only on a write to `$x3FF` of its own window while `PHI2` is high, decoded by U3 (74HC00) and U8 (74HC02) as on the ACE's U12 and U13. The RAM's chip select is D1 and D2 (BAT54) with R3 (10k), as the ACE's D2, D3 and R27, and its A18 is window 1's select, inverted. U6, the `RB`/`WB` gate, is a 74HC00, as on Rev 1.0 and the ACE Board. Rev 1.1 was drawn with a 74HCT00 there (2026-11-13), which came out on 2026-11-28 (owner), with every other RAM gate's.
@@ -402,7 +402,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/RAM Card/Rev 1.0/` and `Production/RAM Card/Rev 1.0/` match the boards JLCPCB made (order Y69). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/RAM Card/Rev 1.0/` and `Production/RAM Card/Rev 1.0/` match the boards JLCPCB made (order Y69). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### RTC Adapter
 
@@ -414,7 +414,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 ### RTC Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.06 mm from Rev 1.0's, its corners are 5 mm (Rev 1.0's are 5.011 mm), and no track, pad or hole moved. The ground pours are refilled to suit.
 - The silkscreen's revision reads Rev 1.1.
@@ -423,22 +423,22 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/RTC Card/Rev 1.0/` and `Production/RTC Card/Rev 1.0/` match the boards JLCPCB made (order Y62). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/RTC Card/Rev 1.0/` and `Production/RTC Card/Rev 1.0/` match the boards JLCPCB made (order Y62). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Serial Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The silkscreen says `SERIAL (DCE)` at J2, the family's name for a serial port with its role, and `R6551AP` at U3, the ACIA the parts list orders and every serial port is tested with. Rev 1.0's says `DB9 FEMALE (DCE)` and `6551`. Nothing else changed: the tracks, pads and holes are Rev 1.0's.
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved up to 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Serial Card/Rev 1.0/` and `Production/Serial Card/Rev 1.0/` match the boards JLCPCB made (order Y67). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Serial Card/Rev 1.0/` and `Production/Serial Card/Rev 1.0/` match the boards JLCPCB made (order Y67). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Serial Card Pro
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - `J2` uses KiCad's standard DB-9 footprint in place of Rev 1.0's own, so the board uses the library's standard part rather than a home-made one. The footprint's origin and rotation differ, but its pads sit where Rev 1.0's do, to within 0.02 mm, so the same connector fits both revisions. Its mounting lugs join `GND`, where Rev 1.0's join nothing.
 - The silkscreen says `SERIAL (DTE)`, the family's name for a serial port with its role, and `R6551AP`, the ACIA the parts list orders and every serial port is tested with. Rev 1.0's says `DB9 Male (DTE)` and `6551`.
@@ -446,11 +446,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Serial Card Pro/Rev 1.0/` and `Production/Serial Card Pro/Rev 1.0/` match the boards JLCPCB made (order Y36). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Serial Card Pro/Rev 1.0/` and `Production/Serial Card Pro/Rev 1.0/` match the boards JLCPCB made (order Y36). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Sound Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - A second RCA jack, J4 (`AUDIO R`, a red Switchcraft PJRAN1X1U03X), beside J3, now `AUDIO L` (white, PJRAN1X1U02X), as on the ACE and the VCS Output Board 1.1, so a stereo amplifier's two inputs each get the SID's sound (owner, 2026-11-15). Both carry the same signal, from C4, wired together on the schematic. Like J3, J4 has the signal on its tip and ground on its sleeve, which is right: Switchcraft's drawing for the PJRAN1X1U jacks puts the sleeve, ground, on the centered slot nearest the board edge (pad 1 of the `RCA Jack White` footprint) and the tip, the signal, on the two holes behind it (pads 2, the tip and its shunt). Placed and routed by the owner (2026-11-15).
 - The silkscreen says `ARMSID` at U1 and `SID VDD` at J2. Rev 1.0's says `6581` and `VDD`. Every tested build uses an ARMSID, and J2 is only for a real SID's supply, so the labels now say so. J2 stays: the COB is the experimenter's machine. Nothing else changed: the tracks, pads and holes are Rev 1.0's.
@@ -458,18 +458,18 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Sound Card/Rev 1.0/` and `Production/Sound Card/Rev 1.0/` match the boards JLCPCB made (order Y84). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Sound Card/Rev 1.0/` and `Production/Sound Card/Rev 1.0/` match the boards JLCPCB made (order Y84). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Storage Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - The card edge is bare: no solder mask on the tab, front or back, from where its fillets end, so the fingers seat better in the slot and make better contact. Rev 1.0 has mask between the fingers. The fingers carry no solder paste, so no stencil prints paste onto them. The outline is redrawn to the one card shape every card shares, placed by the fingers: it moved 0.05 mm from Rev 1.0's, and no track, pad or hole moved. The ground pours are refilled to suit.
 - The silkscreen's revision reads Rev 1.1. Nothing else changed: the circuit, parts, tracks and pads are Rev 1.0's.
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Built and tested. `Hardware/Storage Card/Rev 1.0/` and `Production/Storage Card/Rev 1.0/` match the boards JLCPCB made (order Y47). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. Built and tested. `Hardware/Storage Card/Rev 1.0/` and `Production/Storage Card/Rev 1.0/` match the boards JLCPCB made (order Y47). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 - The PCB file was restored to that layout on 2026-11-04. Later edits only changed pad shapes, when footprints were refreshed, so they don't make a Rev 1.1. The schematic and BOM are today's, and they match this copper.
 
 ### Storage Card Pro
@@ -486,7 +486,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 ### VERA Helper
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - Moves the four mounting holes (`H1`–`H4`) to the family's standard position, 6 mm from each edge (see *Holes* above), so its holes follow the same rule as the other boards'. Rev 1.0's were off the standard, at 5.32 to 6.25 mm from the edges. The spacing goes from 88 × 69 mm to 88 × 68 mm.
 - `C1` and `C2` use the 2.5 mm capacitor footprint in place of Rev 1.0's 5 mm one, matching the family's other through-hole boards. Pad 1 of each stays where it was.
@@ -495,12 +495,12 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. Its mounting holes are off the standard: 5.75 and 6.25 mm from the long sides' ends, and 5.32 and 5.68 mm from the top and bottom.
+- Initial release. Its mounting holes are off the standard: 5.75 and 6.25 mm from the long sides' ends, and 5.32 and 5.68 mm from the top and bottom.
 - Built and tested. `Hardware/VERA Helper/Rev 1.0/` and `Production/VERA Helper/Rev 1.0/` match the boards JLCPCB made (order Y71). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### VGA Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - `A1` reaches U1 pin 11, the pico9918's `MODE1`, as on the ACE. With `MODE1` on `A1`, the pico9918 answers on its extended register ports as well as its two standard ones. A PICO9918 PRO takes it through a header pin soldered into its `MDE1` pad. On Rev 1.0, pin 11 connects to nothing and no track carries `A1`.
 - JP1 is open as made, so the pico9918's `/INT` reaches `IRQB` (or `NMIB`, through J2) only through D1. The pico9918 drives `/INT` high as well as low, and with JP1 bridged, as on Rev 1.0, it holds `IRQB` high against every other interrupt source.
@@ -512,11 +512,11 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/VGA Card/Rev 1.0/` and `Production/VGA Card/Rev 1.0/` match the boards JLCPCB made (order Y64). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/VGA Card/Rev 1.0/` and `Production/VGA Card/Rev 1.0/` match the boards JLCPCB made (order Y64). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
 
 ### Video Card
 
-**Rev 1.1** (drawn, not yet made; Rev 1.0 is sold first)
+**Rev 1.1** (drawn, not yet made)
 
 - `JP7` is bridged as made, which shorts across D1. On Rev 1.0 it is open, so `/INT` reaches `IRQB` or `NMIB` through D1. Both work, because a real TMS9918A's `/INT` is open-drain. Rev 1.1 follows the family's interrupt rule: a board whose interrupt source is open-drain ships its diode's jumper bridged, so the card works as shipped even without D1.
 - U1 and U7 use socket footprints (`Socket_LongPads`) in place of Rev 1.0's `LongPads`, so the silkscreen shows the sockets they sit in, as every socketed chip in the family has. The holes are the same.
@@ -527,4 +527,4 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 **Rev 1.0**
 
-- Initial release, and the board on sale. `Hardware/Video Card/Rev 1.0/` and `Production/Video Card/Rev 1.0/` match the boards JLCPCB made (order Y53). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.
+- Initial release. `Hardware/Video Card/Rev 1.0/` and `Production/Video Card/Rev 1.0/` match the boards JLCPCB made (order Y53). The Gerbers and drill files in the production zip are byte-for-byte what JLCPCB received.

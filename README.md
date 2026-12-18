@@ -10,7 +10,7 @@ The **COB** (Computer on a Backplane) is a 65C02 computer built from cards: the 
 the storage and the serial port are each a card in a backplane's slots, so you fit only what you want and can design
 cards of your own. It runs the family's BIOS and BASIC.
 
-**[Website](https://ac6502.org/cob)** · **[Docs](https://docs.ac6502.org/cob)** · **[Build it](#build-it)** · **[Buy boards](https://www.tindie.com/stores/acwrightdesign/)**
+**[Website](https://ac6502.org/cob)** · **[Docs](https://docs.ac6502.org/cob)** · **[Build it](#build-it)**
 
 ## What's on the boards
 
@@ -98,8 +98,7 @@ Each revision carries one of three labels:
 ## Build it
 
 1. **Choose the boards** above, and their revisions in the table.
-2. **Get the boards.** Buy them on [Tindie](https://www.tindie.com/stores/acwrightdesign/), or order them from
-   JLCPCB with the files in [Production/](Production/README.md).
+2. **Get the boards.** Order them from JLCPCB with the files in [Production/](Production/README.md).
 3. **Get the parts.** [BOM.md](BOM.md) lists every part of every revision, with supplier numbers, carts to upload to
    Digi-Key and Mouser, known issues and build notes.
 4. **Build it** with the guide for your revision, made for printing:

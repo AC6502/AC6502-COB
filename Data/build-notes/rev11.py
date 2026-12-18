@@ -37,8 +37,8 @@ def pages(G):
 {power_warning("The Backplane Pro and the Clock Card take it through a barrel jack, straight to <code>VCC</code>: Rev 1.1 has no diode in the power path.")}
 <h2>The parts that matter</h2>
 {table(["Where", "Fit", "Why"], PARTS, ["118pt", "126pt", None])}
-<h3>The Backplane Pro boards on sale</h3>
-<p>The Backplane Pro boards sold today were made as Rev 1.1 before today's Rev 1.1 files (order Y93). They have R5, a 1 kΩ pull-up on <code>RESB</code>, in parallel with the CPU Card's: <b>leave R5 unfitted</b>. The CPU Card's pull-up is the only one a COB needs. Today's Rev 1.1 parts list has no R5.</p>
+<h3>The Backplane Pro boards made as Rev 1.1</h3>
+<p>Some Backplane Pro boards were made as Rev 1.1 before today's Rev 1.1 files (order Y93). They have R5, a 1 kΩ pull-up on <code>RESB</code>, in parallel with the CPU Card's: <b>leave R5 unfitted</b>. The CPU Card's pull-up is the only one a COB needs. Today's Rev 1.1 parts list has no R5.</p>
 '''
     p2 = f'''
 <h2>Building the RTC Adapter</h2>

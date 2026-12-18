@@ -9,7 +9,7 @@ Every part for every board in this repository, by revision, with supplier number
 3. **Order from the table for your revision.** Each revision links to files you can upload to Digi-Key and Mouser. Those files are for one board, so multiply the quantities if you're building more. If a site asks which column is which, the first column is its part number and the third is the quantity. A cart only holds what that supplier sells, so check the table for anything else, such as chips from Jameco.
 4. **Set the jumpers** before the first power-up. The README's [Jumpers](Hardware/README.md#jumpers) section says which ones each board needs, and the table for your revision lists the shunts.
 
-**Pre-soldered parts.** Some boards on Tindie come with their surface-mount parts already soldered. Parts marked **Yes** under Pre-soldered are the ones soldered on those boards. Check your listing, because others are sold as a bare PCB. Each revision that has such parts also has a `through-hole` cart that leaves them out. To solder a bare board yourself, use the full cart.
+**Pre-soldered parts.** JLCPCB can solder a board's surface-mount parts when it makes the board. Parts marked **Yes** under Pre-soldered are the ones it fits when you order assembly with the files in `Production/`. Each revision that has such parts also has a `through-hole` cart that leaves them out. To solder a bare board yourself, use the full cart.
 
 **Suppliers.** Every part has one set of numbers, so the same resistor is the same order line on every board. The numbers were read from Digi-Key and Mouser on 2026-11-04, and stock changes. A blank supplier cell means that supplier doesn't sell the part, or only sells it in bulk.
 
@@ -127,7 +127,7 @@ How to build each board, where it needs more than its parts list.
 
 **Backplane Pro**
 
-**Building a board made as Rev 1.1** (order Y93, the boards on sale): The [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf) says the same.
+**Building a board made as Rev 1.1** (order Y93): The [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf) says the same.
 - **Leave R5 unfitted.** R5 is a 1kΩ pull-up on `RESB`, in parallel with the CPU Card's. The CPU Card's pull-up is the only one a COB needs, and the Backplane Pro's reset circuit only pulls `RESB` low, through Q1. Without a CPU Card on the bus, `RESB` then has no pull-up, so whatever drives the bus instead (a [Mega Helper](#mega-helper), for example) must hold `RESB` high itself.
 - **Use a center-positive 5 V supply only.** Nothing on the board protects it from a reversed supply; today's Rev 1.1 is the same.
 - **Parts:** today's Rev 1.1 parts list. R5 isn't on it, so there's nothing to leave out.

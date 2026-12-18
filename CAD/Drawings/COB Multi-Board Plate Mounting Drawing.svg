@@ -261,8 +261,8 @@
 <text x="418" y="165.8" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">connectors to the left and their card slots toward the front.</text>
 <text x="418" y="171.5" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The Keyboard Encoder Helper is turned 90° counterclockwise from its PCB file, with its ribbon connectors to</text>
 <text x="418" y="175.4" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">the left.</text>
-<text x="418" y="181.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0, the board on sale, has 88 × 39 mm holes. To fit one, drill holes 9 and 21</text>
-<text x="418" y="185" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">out to 5 mm, and put their screws 1 mm to the left of center.</text>
+<text x="418" y="181.1" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">Keyboard Encoder Helper Rev 1.0 has 88 × 39 mm holes. To fit one, drill holes 9 and 21 out to 5 mm, and put</text>
+<text x="418" y="185" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">their screws 1 mm to the left of center.</text>
 <text x="418" y="190.7" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The plate is a stack of three 3 mm opaque acrylic layers, white, black and white, from the bottom, each cut</text>
 <text x="418" y="194.6" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">from COB Multi-Board Plate.svg.</text>
 <text x="418" y="200.3" font-size="3" text-anchor="start" fill="#16202c" font-weight="normal">The SVG is drawn 1:1, so it can be printed at full size to check a plate.</text>

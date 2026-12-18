@@ -9,7 +9,7 @@ revision to make is in the [front README](../README.md#which-revision-to-make), 
 
 **`Hardware/Backplane/`** — Passive backplane providing 5 card slots with full bus interconnect across all slots.
 
-**`Hardware/Backplane Pro/`** — Enhanced backplane with integrated clock generation, reset circuitry, and power distribution plus 5 card slots. Rev 1.1 moves to entirely through-hole components and adds an onboard power switch and DC barrel jack input. Today's Rev 1.1 also removes the `RESB` pull-up, which the boards made as Rev 1.1, on sale now, still have (see the build notes in BOM.md). Use a center-positive 5 V supply: nothing on the board protects it from a reversed one. Every revision's oscillator can is 1 MHz, and serial is tested at 1 MHz. A faster can is at the builder's risk, because the serial cards haven't been tested with one.
+**`Hardware/Backplane Pro/`** — Enhanced backplane with integrated clock generation, reset circuitry, and power distribution plus 5 card slots. Rev 1.1 moves to entirely through-hole components and adds an onboard power switch and DC barrel jack input. Today's Rev 1.1 also removes the `RESB` pull-up, which the boards made as Rev 1.1 still have (see the build notes in BOM.md). Use a center-positive 5 V supply: nothing on the board protects it from a reversed one. Every revision's oscillator can is 1 MHz, and serial is tested at 1 MHz. A faster can is at the builder's risk, because the serial cards haven't been tested with one.
 
 **`Hardware/Backplane Helper/`** — Adds additional card slots to expand the total backplane configuration up to 12 slots.
 

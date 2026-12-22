@@ -103,10 +103,11 @@ Each revision carries one of three labels:
    Digi-Key and Mouser, known issues and build notes.
 4. **Build it** with the guide for your revision, made for printing:
    - **[COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf)**: every COB board at
-     Rev 1.1. It needs no work beyond the parts lists: the parts that matter, the RTC Adapter's build, the jumpers,
-     the programmed parts and the first power-on.
+     Rev 1.1. The only work beyond the parts lists is tape over the tall crystals on the serial cards and the Video
+     Card. It has the parts that matter, the RTC Adapter's build, the jumpers, the programmed parts and the first
+     power-on.
    - **[COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf)**: every COB board at
-     Rev 1.0, by its part in the machine, with the twelve changes the Rev 1.0 boards take beyond their parts lists,
+     Rev 1.0, by its part in the machine, with the thirteen changes the Rev 1.0 boards take beyond their parts lists,
      step by step, then the jumpers, the programmed parts and the first power-on.
 5. **Program the chips:** the BIOS 1.x in the Memory Card's EEPROM, and the firmware for the Keyboard Encoder
    Helper, and for the PS2 Helper and the Storage Card Pro if you fit them. [Firmware/README.md](Firmware/README.md)

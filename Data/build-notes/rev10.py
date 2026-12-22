@@ -3,7 +3,7 @@ builds it into Docs/Build Guide/Rev 1.0/COB Build Guide.pdf. The text follows BO
 drawn from the boards' PCB files."""
 from guide import *  # noqa: F401,F403
 from figs import marked
-from _cob_common import boards, board_pages, jumper_pages, programmed, power_on
+from _cob_common import boards, board_pages, jumper_pages, crystal_tape, programmed, power_on
 
 GUIDE = {
     'computer': 'COB',
@@ -12,7 +12,7 @@ GUIDE = {
     'svgs': {'bpro': ('COB', 'Backplane Pro', '1.0'), 'bbh': ('COB', 'Breadboard Helper', '1.0'),
              'clock': ('COB', 'Clock Card', '1.0'), 'cpu': ('COB', 'CPU Card', '1.0'), 'ram': ('COB', 'RAM Card', '1.0'),
              'video': ('COB', 'Video Card', '1.0'), 'vga': ('COB', 'VGA Card', '1.0'), 'vera': ('COB', 'VERA Helper', '1.0'),
-             'keh': ('COB', 'Keyboard Encoder Helper', '1.0')},
+             'keh': ('COB', 'Keyboard Encoder Helper', '1.0'), 'serial': ('COB', 'Serial Card', '1.0')},
 }
 BLUE_ = '#1f5fbf'
 S = 'grid-template-columns:3.3in 1fr'
@@ -35,7 +35,7 @@ def side(figure, cap, *items):
 def pages(G):
     p1 = f'''
 <h1>COB Rev 1.0: Build Guide</h1>
-<p class="sub">How to build a COB from Rev 1.0 boards. Most need nothing beyond their parts lists; the changes below are the ones that do, and Rev 1.1 makes each on its PCB. The tables that follow list every board, its jumpers and the programmed parts.</p>
+<p class="sub">How to build a COB from Rev 1.0 boards. Most need nothing beyond their parts lists; the changes below are the ones that do. Rev 1.1 makes each on its PCB, except change 13. The tables that follow list every board, its jumpers and the programmed parts.</p>
 {changes_table([
     ("Leave R3 off", "Backplane Pro 1.0", "Every board"),
     ("A box header at J10", "Backplane Pro 1.0", "Every board"),
@@ -49,6 +49,7 @@ def pages(G):
     ("Optional, untried: wire A1 to the pico9918's MODE1", "VGA Card 1.0", "Only for BIOS 2.x"),
     ("Cut JP2 before fitting a shunt on J5", "VERA Helper 1.0", "Any board with J5's shunt"),
     ("Optional, untried: PS/2 pull-ups", "Keyboard Encoder Helper 1.0, PS2 Helper 1.0", "Nobody, with this repository's firmware"),
+    ("Non-conductive tape over the crystal, Y1", "Serial Card 1.0, Serial Card Pro 1.0, Video Card 1.0", "Every card"),
 ])}
 {power_warning("The Backplane Pro and the Clock Card take it through a barrel jack, the Backplane Pro 1.0 through USB-C as well.")}
 <h2>The parts that matter</h2>
@@ -105,8 +106,9 @@ def pages(G):
 <p>Rev 1.1 adds 10 kΩ pull-ups from <code>PS2CLK</code> and <code>PS2DATA</code> to VCC on both helpers. A Rev 1.0 needs nothing with this repository's firmware, which ignores the false clock edges they guard against. To add them anyway, the same circuit on either board: <b>untried.</b></p>
 {side(marked('keh', [{'pad': 'J3:5', 'label': '5: PS2CLK', 'at': 'above'}, {'pad': 'J3:4', 'label': '4: VCC', 'at': 'right'}, {'pad': 'J3:1', 'label': '1: PS2DATA', 'at': 'below'}], side='B', margin=4, size=1.4), "<b>Figure 10.</b> J3 on the Keyboard Encoder Helper's underside, mirrored. The PS2 Helper's J3 has the same pins.", "A 10 kΩ on the underside across J3 pins 5 and 4.", "Another across J3 pins 1 and 4.")}
 '''
-    last = c5 + f'''
+    c5 += crystal_tape(13, 11)
+    last = f'''
 {programmed(G)}
 {power_on(G)}
 '''
-    return [p1] + board_pages(G) + jumper_pages(G, 58) + [c1, c2, c3, c4, last]
+    return [p1] + board_pages(G) + jumper_pages(G, 58) + [c1, c2, c3, c4, c5, last]

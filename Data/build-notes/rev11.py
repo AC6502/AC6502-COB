@@ -1,20 +1,21 @@
 """The COB Rev 1.1 build guide: every COB board with a Rev 1.1, by its part in the machine. Rev 1.1 makes on its PCBs
-every change the Rev 1.0 guide makes by hand, so the guide has no fixes: it gives the parts that matter, the RTC
-Adapter's build, the jumpers, the programmed parts and the first power-on. forge's build-notes/guides.py builds it into
+every change the Rev 1.0 guide makes by hand but one, the tape over the tall crystals: it gives the parts that matter,
+that tape, the RTC Adapter's build, the jumpers, the programmed parts and the first power-on. forge's build-notes/guides.py builds it into
 Docs/Build Guide/Rev 1.1/COB Build Guide.pdf."""
 from guide import *  # noqa: F401,F403
 from figs import marked
-from _cob_common import boards, board_pages, jumper_pages, programmed, power_on
+from _cob_common import boards, board_pages, jumper_pages, crystal_tape, programmed, power_on
 
 GUIDE = {
     'computer': 'COB',
     'rev': '1.1',
     'boards': boards('1.1'),
-    'svgs': {'rtca': ('COB', 'RTC Adapter', '1.1'), 'bpro': ('COB', 'Backplane Pro', '1.1')},
+    'svgs': {'rtca': ('COB', 'RTC Adapter', '1.1'), 'bpro': ('COB', 'Backplane Pro', '1.1'),
+             'serial': ('COB', 'Serial Card', '1.1')},
 }
 BLUE_ = '#1f5fbf'
 
-NONE_ = none('<b>Hand work: none.</b> Build each board from its Rev 1.1 parts list in <code>BOM.md</code>, set the jumpers in the jumper table, and program the parts on the last page. The RTC Adapter, which has only a Rev 1.1, is built as page 2 says.')
+NONE_ = none('<b>Hand work: tape over one part.</b> The crystal on the Serial Card, the Serial Card Pro and the Video Card needs non-conductive tape over it, as page 2 says. Otherwise, build each board from its Rev 1.1 parts list in <code>BOM.md</code>, set the jumpers in the jumper table, and program the parts on the last page. The RTC Adapter, which has only a Rev 1.1, is built as page 2 says.')
 NOT_MADE = info("<b>Most Rev 1.1 boards haven't been made yet.</b> This guide comes from their files and the tested Rev 1.0 boards they copy. The boards table gives each board's label: how far it is proven.")
 PARTS = [
     ['Memory Card U3, the RAM', 'Hitachi HM62256LP-70, from Jameco (82472)', 'The parts list orders it. The Alliance AS6C62256 has misread on the family\'s machines. The Video Card\'s video RAM keeps its AS6C62256.'],
@@ -31,7 +32,7 @@ PARTS = [
 def pages(G):
     p1 = f'''
 <h1>COB Rev 1.1: Build Guide</h1>
-<p class="sub">How to build a COB from Rev 1.1 boards. Rev 1.1 makes on its PCBs every change the Rev 1.0 guide makes by hand. The tables that follow list every board, its jumpers and the programmed parts.</p>
+<p class="sub">How to build a COB from Rev 1.1 boards. Rev 1.1 makes on its PCBs every change the Rev 1.0 guide makes by hand, except the tape over the tall crystals. The tables that follow list every board, its jumpers and the programmed parts.</p>
 {NONE_}
 {NOT_MADE}
 {power_warning("The Backplane Pro and the Clock Card take it through a barrel jack, straight to <code>VCC</code>: Rev 1.1 has no diode in the power path.")}
@@ -45,6 +46,7 @@ def pages(G):
 <p>The RTC Adapter is a DS1501 and its 32.768 kHz crystal on a DIP-28 plug, in place of the DS1511Y on any RTC Card or ACE Board, Rev 1.0 included. It is untested.</p>
 <div class="side" style="grid-template-columns:2.8in 1fr"><div>{fig(marked('rtca', [{'ref': 'U1', 'at': 'above'}, {'ref': 'Y1', 'color': BLUE_, 'at': 'right'}, {'ref': 'C1', 'color': BLUE_, 'at': 'right'}], margin=4, size=1.5), "<b>Figure 1.</b> The RTC Adapter: U1, the DS1501 in SOIC, its crystal Y1 and C1.")}</div>
 <div>{boxes("Solder U1 first: the DS1501, in SOIC, at 1.27 mm pitch.", "Then Y1, laid flat with its can soldered to its pad, and C1. Clip their leads short underneath.", "The plug, J1: two 14-pin pieces of machined pin strip, one per row, with their plastic under the board. Push them into a spare DIP-28 socket, set the board on them face up, and solder them from the top, so the rows stay straight and 15.24 mm apart.", "Fit the adapter in the DS1511Y's socket with its notch, on the silkscreen, where the DS1511Y's notch goes.", "Keep the board's CR2032 fitted: it is the DS1501's only backup. Use BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit at every boot.")}</div></div>
+{crystal_tape(None, 2)}
 '''
     last = f'''
 {programmed(G)}

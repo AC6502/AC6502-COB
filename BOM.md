@@ -237,9 +237,13 @@ How to build each board, where it needs more than its parts list.
 
 **Serial Card**
 
+**Building either revision: tape over Y1.** The crystal's metal can is 13.5 mm tall, and the slots are 16.5 mm apart, so its top comes within 1.5 mm of the back of the next card. There it can touch the legs of that card's parts, short them together and damage either card. Cover the top of the can with non-conductive tape, such as Kapton (polyimide) or electrical tape, folded down its sides, before the card goes in a slot. It is change 13 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), and on page 2 of the [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf).
+
 **Building a Rev 1.0:** fit an R6551AP at U3, as the parts list says; the silkscreen says `6551`. Rev 1.1 changes the silkscreen, to `R6551AP` at U3 and `SERIAL (DCE)` at J2, the family's name for a serial port, and the card edge, which has no solder mask on its tab. A Rev 1.0's masked edge works in the slot, and its J2 is the same connector.
 
 **Serial Card Pro**
+
+**Building either revision: tape over Y1.** The crystal's metal can is 13.5 mm tall, and the slots are 16.5 mm apart, so its top comes within 1.5 mm of the back of the next card. There it can touch the legs of that card's parts, short them together and damage either card. Cover the top of the can with non-conductive tape, such as Kapton (polyimide) or electrical tape, folded down its sides, before the card goes in a slot. It is change 13 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), and on page 2 of the [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf).
 
 **Building a Rev 1.0:** fit an R6551AP at U4, as the parts list says; the silkscreen says `6551`. Rev 1.1's changes need nothing on a built board. J2 uses KiCad's standard DB-9 footprint in place of Rev 1.0's own, with its pads in the same places to within 0.02 mm, so the same connector fits both revisions; on Rev 1.1 its mounting lugs join `GND`, where a Rev 1.0's join nothing. Its silkscreen says `SERIAL (DTE)` and `R6551AP`, where a Rev 1.0's says `DB9 Male (DTE)` and `6551`, and its card edge has no solder mask on the tab, where a Rev 1.0's masked edge works in the slot.
 
@@ -271,6 +275,8 @@ Rev 1.1's other changes need nothing on a built board: its card edge has no sold
 
 
 **Video Card**
+
+**Building either revision: tape over Y1.** The crystal's metal can is 13.5 mm tall, and the slots are 16.5 mm apart, so its top comes within 1.5 mm of the back of the next card. There it can touch the legs of that card's parts, short them together and damage either card. Cover the top of the can with non-conductive tape, such as Kapton (polyimide) or electrical tape, folded down its sides, before the card goes in a slot. It is change 13 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), and on page 2 of the [COB Rev 1.1 Build Guide](Docs/Build%20Guide/Rev%201.1/COB%20Build%20Guide.pdf).
 
 **Building a Rev 1.0: fit D1, or bridge JP7, and fit J1's shunt.** JP7 is open on the board as made, so the TMS9918A's interrupt reaches J1 only through D1, which the BOM lists: a card built without D1 never interrupts. Bridging JP7 with solder, as Rev 1.1 ships it, does the same job without D1, because the TMS9918A's interrupt output is open-drain. Then fit J1's shunt on `IRQB`, where the BIOS expects the interrupt. Leave JP1–JP6 as shipped: Rev 1.1 drops them and is wired the way they ship. Rev 1.1's other changes, its sockets, its silkscreen and its bare card edge, need nothing on a built board. It is change 8 in the [COB Rev 1.0 Build Guide](Docs/Build%20Guide/Rev%201.0/COB%20Build%20Guide.pdf), with a figure.
 

@@ -1,6 +1,7 @@
 """What both COB build guides print: the boards by their part in the machine, the jumpers, the programmed parts and
 the first power-on. The COB is cards on backplanes, so its guides cover every board in the repository, grouped."""
 from guide import *  # noqa: F401,F403
+from figs import marked
 
 GROUPS = [
     ('Backplanes and the clock', ['Backplane', 'Backplane Pro', 'Backplane Helper', 'Clock Card']),
@@ -29,13 +30,13 @@ NEEDS = {
     ('RTC Adapter', '1.1'): 'Its build, on page 2: a SOIC chip, a crystal and a plug',
     ('Storage Card', '1.0'): 'Nothing', ('Storage Card', '1.1'): 'Nothing by hand',
     ('Storage Card Pro', '1.1'): 'Nothing by hand. Flash the SCP Controller firmware into its Pico 2',
-    ('Serial Card', '1.0'): 'Nothing: the R6551AP its parts list orders, where the silkscreen says 6551', ('Serial Card', '1.1'): 'Nothing by hand',
-    ('Serial Card Pro', '1.0'): 'Nothing: the R6551AP its parts list orders, where the silkscreen says 6551', ('Serial Card Pro', '1.1'): 'Nothing by hand',
+    ('Serial Card', '1.0'): 'Change 13: tape over Y1. The R6551AP its parts list orders, where the silkscreen says 6551', ('Serial Card', '1.1'): 'Tape over Y1, on page 2',
+    ('Serial Card Pro', '1.0'): 'Change 13: tape over Y1. The R6551AP its parts list orders, where the silkscreen says 6551', ('Serial Card Pro', '1.1'): 'Tape over Y1, on page 2',
     ('GPIO Card', '1.0'): 'Nothing', ('GPIO Card', '1.1'): 'Nothing by hand',
     ('Sound Card', '1.0'): 'Nothing: an ARMSID, where the silkscreen says 6581. Leave J2, VDD, empty',
     ('Sound Card', '1.1'): 'Nothing by hand. Either RCA jack alone gives all the sound',
-    ('Video Card', '1.0'): 'Change 8: D1 or JP7, and J1\'s shunt. C1 and C2 are 33 pF',
-    ('Video Card', '1.1'): 'Nothing by hand. JP7 ships bridged; C1 and C2 are 33 pF',
+    ('Video Card', '1.0'): 'Change 8: D1 or JP7, and J1\'s shunt. Change 13: tape over Y1. C1 and C2 are 33 pF',
+    ('Video Card', '1.1'): 'Tape over Y1, on page 2. JP7 ships bridged; C1 and C2 are 33 pF',
     ('VGA Card', '1.0'): 'Change 9: cut JP1. Change 10 is optional and untried',
     ('VGA Card', '1.1'): 'Nothing by hand',
     ('LCD Card', '1.0'): 'Nothing', ('LCD Card', '1.1'): 'Nothing by hand',
@@ -91,6 +92,16 @@ def board_pages(G):
 def jumper_pages(G, first=56):
     t = jumper_tables(G['boards'], first)
     return [h2(None, 'Jumpers to set before the first power-on') + t[0]] + t[1:]
+
+
+def crystal_tape(n, figure):
+    """The tape over the tall crystals: the Rev 1.0 guide's change n, or a section of its own (None) in Rev 1.1's."""
+    return f'''
+{h2(n, "Serial Card, Serial Card Pro and Video Card: tape over the crystal")}
+<p>Y1, the crystal on each of these cards, is a metal can 13.5 mm tall. The slots are 16.5 mm apart, so the top of the can comes within 1.5 mm of the back of the next card, where it can touch the legs of that card's parts, short them together and damage either card. Cover the top of the can with non-conductive tape, such as Kapton (polyimide) or electrical tape, before the card goes in a slot.</p>
+<div class="side" style="grid-template-columns:2.8in 1fr"><div>{fig(marked('serial', [{'ref': 'Y1'}], margin=8, size=1.5, max_h='1.5in'), f"<b>Figure {figure}.</b> Y1 on the Serial Card. It is in the same place on the Serial Card Pro.")}</div>
+<div>{boxes("Tape over the top of Y1, folded down its sides, with no metal showing on top.", "With the power off and the cards in their slots, Y1 touches nothing on the next card.")}</div></div>
+'''
 
 
 def programmed(G):

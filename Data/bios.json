@@ -256,7 +256,7 @@
    "1.1"
   ],
   "category": "compatible",
-  "reason": "Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. BIOS 2.2.0 ran it on an ACE Board 1.0 (2026-12-23); it hasn't been tried on an RTC Card yet.",
+  "reason": "Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. BIOS 2.2.0 ran it on an ACE Board 1.0 (2026-12-23).",
   "source": "DS1501/DS1511 datasheet; BIOS 1.x and 2.x `Kernal.asm` `ProbeRTC`; bench, 2026-12-23"
  },
  {

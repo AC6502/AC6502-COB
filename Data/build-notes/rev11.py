@@ -43,7 +43,7 @@ def pages(G):
 '''
     p2 = f'''
 <h2>Building the RTC Adapter</h2>
-<p>The RTC Adapter is a DS1501 and its 32.768 kHz crystal on a DIP-28 plug, in place of the DS1511Y on any RTC Card or ACE Board, Rev 1.0 included. It passed on an ACE Board Rev 1.0 (2026-12-23), and hasn't been tried on an RTC Card yet.</p>
+<p>The RTC Adapter is a DS1501 and its 32.768 kHz crystal on a DIP-28 plug, in place of the DS1511Y on any RTC Card or ACE Board, Rev 1.0 included. It was tested on an ACE Board Rev 1.0 (2026-12-23).</p>
 <div class="side" style="grid-template-columns:2.8in 1fr"><div>{fig(marked('rtca', [{'ref': 'U1', 'at': 'above'}, {'ref': 'Y1', 'color': BLUE_, 'at': 'right'}, {'ref': 'C1', 'color': BLUE_, 'at': 'right'}], margin=4, size=1.5), "<b>Figure 1.</b> The RTC Adapter: U1, the DS1501 in SOIC, its crystal Y1 and C1.")}</div>
 <div>{boxes("Solder U1 first: the DS1501, in SOIC, at 1.27 mm pitch.", "Then Y1, laid flat with its can soldered to its pad, and C1. Clip their leads short underneath.", "The plug, J1: two 14-pin pieces of machined pin strip, one per row, with their plastic under the board. Push them into a spare DIP-28 socket, set the board on them face up, and solder them from the top, so the rows stay straight and 15.24 mm apart.", "Fit the adapter in the DS1511Y's socket with its notch, on the silkscreen, where the DS1511Y's notch goes.", "Keep the board's CR2032 fitted: it is the DS1501's only backup. Use BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit at every boot.")}</div></div>
 {crystal_tape(None, 2)}

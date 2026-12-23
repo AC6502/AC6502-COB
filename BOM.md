@@ -66,7 +66,7 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 | [Prototype Card](#prototype-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge only |
 | [RAM Card](#ram-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [RAM Card](#ram-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the ACE's banked-RAM circuit, tested as the ACE RAM Patch 1.1: a bank latch for each window and a diode chip select (BAT54s in the BAT85s' place). The window decode is Rev 1.0's, and the `LATCH EN` and `BANK ADDR` headers are gone. Tracks rerouted, with the decode check passing in every window |
-| [RTC Adapter](#rtc-adapter) | 1.1 | Rev 1.1 | Made, not tested yet | **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Made, not yet assembled or tested |
+| [RTC Adapter](#rtc-adapter) | 1.1 | Rev 1.1 | Made. Tested on an ACE Board 1.0, not yet on an RTC Card | **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Built, and it passed on an ACE Board 1.0 (2026-12-23); not yet tried on an RTC Card |
 | [RTC Card](#rtc-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [RTC Card](#rtc-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge, and JP2 and JP3 removed, wired as Rev 1.0 ships them. The DS1501 option at U1, with its crystal `Y1`, is untested |
 | [Serial Card Pro](#serial-card-pro) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
@@ -228,7 +228,7 @@ How to build each board, where it needs more than its parts list.
 
 **RTC Card**
 
-**RTC:** U1 takes a DS1511Y+, the part the card has been tested with. Any revision also takes the [RTC Adapter](#rtc-adapter) in its place, a DS1501 and its crystal on a plug, for less. Rev 1.1 also takes a DS1501YN+ there: the DS1511Y is a DS1501 with its crystal and a lithium cell built in, and Rev 1.1 has the crystal on the card (`Y1`). A Rev 1.0 has no crystal, so it takes only the DS1511Y. The DS1501 option and the adapter are untested. With the adapter or a DS1501:
+**RTC:** U1 takes a DS1511Y+, the part the card has been tested with. Any revision also takes the [RTC Adapter](#rtc-adapter) in its place, a DS1501 and its crystal on a plug, for less. Rev 1.1 also takes a DS1501YN+ there: the DS1511Y is a DS1501 with its crystal and a lithium cell built in, and Rev 1.1 has the crystal on the card (`Y1`). A Rev 1.0 has no crystal, so it takes only the DS1511Y. The DS1501 option is untested. The adapter passed on an ACE Board 1.0 (2026-12-23), and hasn't been tried on an RTC Card yet. With the adapter or a DS1501:
 - **Keep the CR2032 fitted** (`BT1`). It is the DS1501's only backup, so taking it out loses the time and the NVRAM. A DS1511Y has its own cell as well.
 - **Use BIOS 1.8 or 2.2.0 or later.** A new DS1501 may start with its Crystal Select bit set, and then it runs slow on the 6 pF crystal; the BIOS clears the bit at every boot from those releases on ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)).
 - **The DS1501YN+ is not for new designs** (NRND). Digi-Key lists it (2026-11-20); Mouser doesn't.
@@ -1268,7 +1268,7 @@ Pin headers are cut from strips, and the cart files count whole strips.
 
 ### RTC Adapter Rev 1.1
 
-Made, not tested yet. **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Made, not yet assembled or tested.
+Made. Tested on an ACE Board 1.0, not yet on an RTC Card. **Untested**: a new board: a DS1501 in SOIC and its crystal on a DIP-28 plug, for the DS1511Y's socket on any RTC Card or ACE Board. Built, and it passed on an ACE Board 1.0 (2026-12-23); not yet tried on an RTC Card.
 
 Cart files: [digikey.csv](BOM/RTC%20Adapter/Rev%201.1/digikey.csv), [mouser.csv](BOM/RTC%20Adapter/Rev%201.1/mouser.csv)
 

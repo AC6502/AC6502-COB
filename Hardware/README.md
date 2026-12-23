@@ -92,7 +92,7 @@ that reason.
 
 ## Adapters
 
-**`Hardware/RTC Adapter/`** — A DS1501 real-time clock and its 32.768 kHz crystal on a DIP-28 plug, in place of the DS1511Y. The DS1511Y is a DS1501 with its crystal and a lithium cell in one module, and the family's most expensive chip: $41.36 at Digi-Key, against $23.19 for the adapter's DS1501YZN+ (2026-11-19). The adapter plugs into the DS1511Y's socket on any RTC Card or [ACE Board](https://github.com/AC6502/AC6502-ACE/blob/main/Hardware/README.md#the-rtc), Rev 1.0 included, and fits inside the module's outline. The BIOS runs it as it runs the DS1511Y: the registers, the 256 bytes of NVRAM and the pinout are the same. The plug's pins 2, 3, 21 and 25 connect to nothing, so the adapter's crystal is never in parallel with a 1.1 board's own. *(Untested)*
+**`Hardware/RTC Adapter/`** — A DS1501 real-time clock and its 32.768 kHz crystal on a DIP-28 plug, in place of the DS1511Y. The DS1511Y is a DS1501 with its crystal and a lithium cell in one module, and the family's most expensive chip: $41.36 at Digi-Key, against $23.19 for the adapter's DS1501YZN+ (2026-11-19). The adapter plugs into the DS1511Y's socket on any RTC Card or [ACE Board](https://github.com/AC6502/AC6502-ACE/blob/main/Hardware/README.md#the-rtc), Rev 1.0 included, and fits inside the module's outline. The BIOS runs it as it runs the DS1511Y: the registers, the 256 bytes of NVRAM and the pinout are the same. The plug's pins 2, 3, 21 and 25 connect to nothing, so the adapter's crystal is never in parallel with a 1.1 board's own. It passed on an ACE Board 1.0 (2026-12-23), and hasn't been tried on an RTC Card yet.
 
 Which RTC each board takes:
 
@@ -100,7 +100,7 @@ Which RTC each board takes:
 |---|---|---|---|---|
 | RTC Card | 1.0 | Yes, the part it was made and tested with | Yes, untested | No: it has no crystal |
 | RTC Card | 1.1 | Yes | Yes, untested | Yes, untested |
-| ACE Board | 1.0 | Yes, the part it was made and tested with | Yes, untested | No: it has no crystal |
+| ACE Board | 1.0 | Yes, the part it was made and tested with | Yes, tested (2026-12-23) | No: it has no crystal |
 | ACE Board | 1.1 | Yes | Yes, untested | Yes, untested |
 
 With the RTC Adapter or a DS1501:
@@ -145,7 +145,7 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 | Prototype Card | 1.0, 1.1 | **Nothing to support** | A blank card for a circuit of your own: no registers until you build one. | Schematic |
 | RAM Card | 1.0 | **Compatible** | The BIOS finds both windows, IO 1 (`$8000`) and IO 2 (`$8400`), and BASIC's `BANK` sets the first window's bank. Rev 1.0's one latch gives both windows the same bank number, which matters only to a program that uses the second window itself; see its build note. | BIOS 1.x `Kernal.asm` `ProbeRAM` and BASIC's `BANK`; netlist, `Tests/check-schematics.mjs` |
 | RAM Card | 1.1 | **Compatible** | The BIOS finds both windows, IO 1 (`$8000`) and IO 2 (`$8400`), each with its own bank latch, as on the ACE Board 1.1. Not yet built: its label is in [Which revision to make](../README.md#which-revision-to-make). | BIOS 1.x `Kernal.asm` `ProbeRAM`; netlist, `Tests/check-schematics.mjs` |
-| RTC Adapter | 1.1 | **Compatible** | Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. Not yet built: its label is in [Which revision to make](../README.md#which-revision-to-make). | DS1501/DS1511 datasheet; BIOS 1.x and 2.x `Kernal.asm` `ProbeRTC` |
+| RTC Adapter | 1.1 | **Compatible** | Its DS1501 is the chip inside the DS1511Y, so the BIOS finds the clock and its battery-backed RAM in the host board's socket, at IO 3 (`$8800`). Use BIOS 1.8 or 2.2.0 or later, which clear the DS1501's Crystal Select bit at every boot ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); an older BIOS leaves it as the chip powered up, and set it runs the clock slow. BIOS 2.2.0 ran it on an ACE Board 1.0 (2026-12-23); it hasn't been tried on an RTC Card yet. | DS1501/DS1511 datasheet; BIOS 1.x and 2.x `Kernal.asm` `ProbeRTC`; bench, 2026-12-23 |
 | RTC Card | 1.0, 1.1 | **Compatible** | Its DS1511Y answers in IO 3 (`$8800`), where the BIOS looks for the clock and its battery-backed RAM. Any revision also takes the RTC Adapter, and Rev 1.1 a DS1501 at U1: either needs BIOS 1.8 or 2.2.0 or later, which clears the DS1501's Crystal Select bit ([AC6502-BIOS #4](https://github.com/AC6502/AC6502-BIOS/issues/4)); see the build notes in [BOM.md](../BOM.md#build-notes). | BIOS 1.x `Kernal.asm` `ProbeRTC` |
 | Serial Card | 1.0, 1.1 | **Compatible** | Its R6551AP answers in IO 5 (`$9000`), where the BIOS looks for the serial port. | BIOS 1.x `Kernal.asm` `ProbeSerial` |
 | Serial Card Pro | 1.0, 1.1 | **Compatible** | Its R6551AP answers in IO 5 (`$9000`), where the BIOS looks for the serial port. | BIOS 1.x `Kernal.asm` `ProbeSerial` |

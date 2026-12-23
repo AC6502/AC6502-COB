@@ -340,6 +340,7 @@ Cart files: [digikey.csv](BOM/Backplane%20Pro/Rev%201.1/digikey.csv), [mouser.cs
 | X1 | 1 | 1 MHz | ECS Inc. ECS-100AX-010 | [X937-ND](https://www.digikey.com/en/products/filter?keywords=X937-ND) | [520-TCF100-X](https://www.mouser.com/ProductDetail/520-TCF100-X) |  |
 | U1 | 1 | Socket | IC socket, 8-pin, 0.3 in | [3M5473-ND](https://www.digikey.com/en/products/filter?keywords=3M5473-ND) | [517-4808-3004-CP](https://www.mouser.com/ProductDetail/517-4808-3004-CP) | |
 
+- **C1, C3:** 7 mm tall, to fit under the top, which sits 10 mm above the board. Many 10 µF electrolytics are 11 mm tall, and the top won't go down over one.
 - **D1:** Green shown. The color is the builder's choice.
 - **J1:** Replaces GCT DCJ200-10-A-K1-K, now obsolete, which older builds used. Its pads and body match this footprint on the datasheet. No board has been built with it yet.
 - **J9:** Male box header with a keying notch, for a 40-way ribbon cable.

@@ -8,6 +8,12 @@
    "J10": "Fit a box header for a ribbon cable. The silk shows a plain header, but the holes are the same. Pin 1 is the square pad, and the notch faces the even-numbered pins."
   }
  },
+ "COB|Backplane Pro|1.1": {
+  "notes": {
+   "C1": "7 mm tall, to fit under the top, which sits 10 mm above the board. Many 10 µF electrolytics are 11 mm tall, and the top won't go down over one.",
+   "C3": "7 mm tall, to fit under the top, which sits 10 mm above the board. Many 10 µF electrolytics are 11 mm tall, and the top won't go down over one."
+  }
+ },
  "COB|Breadboard Helper|1.0": {
   "issues": {
    "J1": "Fit a box header for a ribbon cable. The silk shows a plain header, but the holes are the same. Pin 1 is the square pad, and the notch faces the even-numbered pins."

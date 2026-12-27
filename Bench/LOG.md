@@ -56,6 +56,7 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 Sessions logged in another machine's repository that used a board from this one, newest first.
 
+- **2026-12-27 · Serial Card Rev 1.0:** used on the VCS for "The first VCS Board at 2 MHz, with the ARMSID and the 65C22 in and out". See AC6502-VCS [`Bench/LOG.md`](https://github.com/AC6502/AC6502-VCS/blob/main/Bench/LOG.md#2026-12-27--the-first-vcs-board-at-2-mhz-with-the-armsid-and-the-65c22-in-and-out). <!-- pointer: AC6502-VCS logs/2026-12-27-vcsboard-chips-out/ -->
 - **2026-12-27 · Serial Card Rev 1.0:** used on the VCS for "The first VCS Board at 2 MHz, with the ACE's RAM". See AC6502-VCS [`Bench/LOG.md`](https://github.com/AC6502/AC6502-VCS/blob/main/Bench/LOG.md#2026-12-27--the-first-vcs-board-at-2-mhz-with-the-aces-ram). <!-- pointer: AC6502-VCS logs/2026-12-27-vcsboard-ram-swap/ -->
 - **2026-12-27 · Serial Card Rev 1.0, GPIO Helper Rev 1.0:** used on the VCS for "The first VCS Board, at 1 MHz and 2 MHz". See AC6502-VCS [`Bench/LOG.md`](https://github.com/AC6502/AC6502-VCS/blob/main/Bench/LOG.md#2026-12-27--the-first-vcs-board-at-1-mhz-and-2-mhz). <!-- pointer: AC6502-VCS logs/2026-12-27-vcsboard/ -->
 - **2026-12-23 · RTC Adapter Rev 1.1:** used on the ACE for "The RTC Adapter 1.1 in the ACE, in place of the DS1511Y". See AC6502-ACE [`Bench/LOG.md`](https://github.com/AC6502/AC6502-ACE/blob/main/Bench/LOG.md#2026-12-23--the-rtc-adapter-11-in-the-ace-in-place-of-the-ds1511y). <!-- pointer: AC6502-ACE logs/2026-12-23-rtc-adapter/ -->

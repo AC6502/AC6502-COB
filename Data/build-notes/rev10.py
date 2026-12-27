@@ -42,7 +42,7 @@ def pages(G):
     ("Optional: D1 off and its pads bridged, for a full 5 V", "Backplane Pro 1.0", "A machine that needs a full 5 V"),
     ("A box header at J1", "Breadboard Helper 1.0", "Every board"),
     ("A wire link in place of D2, not a 1N5819", "Clock Card 1.0", "Every card"),
-    ("R1–R6 are 10 kΩ, not 1 kΩ", "CPU Card 1.0", "Every card"),
+    ("Optional: 10 kΩ at R1–R6 in place of 1 kΩ", "CPU Card 1.0", "Nobody has to: the card runs with either"),
     ("A jumper for each window on J3, never none", "RAM Card 1.0", "Every card"),
     ("Fit D1 or bridge JP7, and fit J1's shunt", "Video Card 1.0", "Every card"),
     ("Cut JP1", "VGA Card 1.0", "Every card"),
@@ -73,9 +73,9 @@ def pages(G):
 {h2(5, "Clock Card: a wire link in place of D2")}
 <p>D2, a 1N5819 between the barrel jack and <code>VCC</code> in Rev 1.0's files, dropped <code>VCC</code> to about 4.6 V, and Rev 1.1 has none. Fit a wire link from one of its pads to the other; on a card already built with the diode, remove it and fit the link.</p>
 {side(marked('clock', [{'ref': 'D2', 'label': 'D2: the link'}, {'pad': 'J2:1', 'label': 'J2 pin 1', 'color': BLUE_, 'at': 'right'}], margin=4, size=1.3), "<b>Figure 3.</b> D2, beside the barrel jack, J2.", "A wire link across D2's two pads.", "With the meter, power off: J2 pin 1, the jack's center, beeps to <code>VCC</code>.")}
-{h2(6, "CPU Card: R1–R6 are 10 kΩ")}
-<p>Rev 1.0's files first said 1 kΩ (0805) for R1–R6, the pull-ups on the shared lines; Rev 1.1 has 10 kΩ. With a 1 kΩ pull-up, a device that pulls <code>IRQB</code> low sinks 5 mA, more than the 3.2 mA that the W65C22's and W65C21's IRQ outputs are rated for. If your card came with 1 kΩ fitted, replace them.</p>
-{side(marked('cpu', [{'ref': r, 'grow': .3, 'label': ''} for r in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6')], margin=3, size=1.2), "<b>Figure 4.</b> R1–R6 on the CPU Card 1.0, highlighted.", "All six read 10 kΩ (103). Replace any 1 kΩ (102).")}
+{h2(6, "Optional: 10 kΩ at R1–R6 on the CPU Card")}
+<p>The cards came with 1 kΩ (0805) at R1–R6, the pull-ups on the shared lines, and run with it. We recommend 10 kΩ, which Rev 1.1 has. 10 kΩ is a softer pull-up: a device that pulls <code>IRQB</code> low sinks 0.5 mA instead of 5 mA, and the W65C22's and W65C21's IRQ outputs are rated for 3.2 mA.</p>
+{side(marked('cpu', [{'ref': r, 'grow': .3, 'label': ''} for r in ('R1', 'R2', 'R3', 'R4', 'R5', 'R6')], margin=3, size=1.2), "<b>Figure 4.</b> R1–R6 on the CPU Card 1.0, highlighted.", "If you make the change, all six read 10 kΩ (103) in place of 1 kΩ (102).")}
 {h2(7, "RAM Card: a jumper for each window on J3")}
 <p>Rev 1.0 is deprecated, and still works with the BIOS and BASIC. Jumper both windows on J3 and nothing else: 1–2 for IO 1 (<code>$8000</code>) and 3–4 for IO 2 (<code>$8400</code>). R1 and R2 pull the window selects low, and they are active low, so a window left without a jumper is selected at every address and the card drives the data bus on every read. Never two jumpers for one window: it ties two 74HC138 outputs together. One bank latch serves both windows, so both always show the same bank, each in its own half of the RAM. Leave JP1, <code>LATCH EN</code>, as shipped, and J4, <code>BANK ADDR</code>, unused: it is an untested experiment.</p>
 {side(marked('ram', [{'pad': 'J3:1', 'label': '1', 'at': 'left'}, {'pad': 'J3:2', 'label': '2', 'at': 'right'}, {'pad': 'J3:3', 'label': '3', 'at': 'left'}, {'pad': 'J3:4', 'label': '4', 'at': 'right'}], margin=4, size=1.4), "<b>Figure 5.</b> J3's pins 1–4 on the RAM Card 1.0.", "A shunt on J3 pins 1 and 2.", "A shunt on J3 pins 3 and 4.", "No other shunt on J3.")}

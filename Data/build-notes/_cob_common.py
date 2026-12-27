@@ -20,7 +20,7 @@ NEEDS = {
     ('Backplane Pro', '1.1'): 'Nothing by hand. On a board made as Rev 1.1 before today\'s files (order Y93), leave R5 off. Its clock jumper is in the jumper table',
     ('Backplane Helper', '1.0'): 'Nothing', ('Backplane Helper', '1.1'): 'Nothing by hand',
     ('Clock Card', '1.0'): 'Change 5: a wire link for D2', ('Clock Card', '1.1'): 'Nothing by hand',
-    ('CPU Card', '1.0'): 'Change 6: R1–R6 are 10 kΩ', ('CPU Card', '1.1'): 'Nothing by hand',
+    ('CPU Card', '1.0'): 'Nothing you have to do; change 6 is optional', ('CPU Card', '1.1'): 'Nothing by hand',
     ('CPU Card Pro', '1.1'): 'Nothing by hand. Never made: a 65816, for a builder\'s own project',
     ('Memory Card', '1.0'): 'Nothing beyond its parts list, whose RAM at U3 is the Hitachi', ('Memory Card', '1.1'): 'Nothing by hand',
     ('RAM Card', '1.0'): 'Change 7: a jumper for each window on J3, never none. Deprecated, but it still works',

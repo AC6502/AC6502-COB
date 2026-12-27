@@ -231,7 +231,7 @@
   ],
   "COB|Backplane Pro|1.1": [
    "Proven design",
-   "The tested boards made as Rev 1.1, with R5, a second pull-up on `RESB` beside the CPU Card's, left off. Nothing else changed"
+   "The boards made as Rev 1.1 (order Y93, June 2026) are built and tested. This is their design with one part removed: R5, a second pull-up on `RESB` beside the CPU Card's"
   ],
   "COB|Backplane|1.1": [
    "Proven design",

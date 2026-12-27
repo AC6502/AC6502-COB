@@ -63,7 +63,7 @@ Each revision carries one of three labels:
 |---|---|---|---|
 | Backplane | 1.1 | **Proven design** | JLCPCB's marker removed and the logo moved; silkscreen only. |
 | Backplane Helper | 1.1 | **Proven design** | JLCPCB's marker removed and the logo moved; silkscreen only. |
-| Backplane Pro | 1.1 | **Proven design** | The tested boards made as Rev 1.1, with R5, a second pull-up on `RESB` beside the CPU Card's, left off. Nothing else changed. |
+| Backplane Pro | 1.1 | **Proven design** | The boards made as Rev 1.1 (order Y93, June 2026) are built and tested. This is their design with one part removed: R5, a second pull-up on `RESB` beside the CPU Card's. |
 | Blinkenlights Card | 1.1 | **Untested** | Decoupling capacitors added, the RESB, IRQB and NMIB LEDs driven through inverters, every inverter a 74HC3G04, tracks rerouted, and the bare card edge. |
 | Breadboard Helper | 1.1 | **Proven design** | J1 takes the box header's footprint, with the same holes, and the outline grows to hold it. |
 | CPU Card | 1.1 | **Proven design** | 10k pull-ups, some tracks rerouted, silkscreen, the bare card edge. |

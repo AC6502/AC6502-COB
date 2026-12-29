@@ -25,6 +25,8 @@
 
 static uint8_t rom[0x8000];
 static const char *rom_name;
+static int wait_pass_cycles = 13;                            // see BIOS_WAIT_PASSES
+#define BIOS_WAIT_CYCLES (BIOS_WAIT_PASSES * wait_pass_cycles)
 static char out[1 << 15];
 static rig_t *rig;
 
@@ -396,22 +398,24 @@ static void sd_write(const media_timing_t *t, double mhz, bool expect_ok)
 
 TEST(busy_times_against_the_bios_waits)
 {
-    // The design's predictions: everything fits at 1 MHz; at 2 MHz the flash's worst
-    // erase and an SDXC card's worst write run over the BIOS's 0.43 s.
+    // The design's predictions: everything fits at 1 MHz. At 2 MHz the flash's worst
+    // erase and an SDXC card's worst write run over the 0.43 s that BIOS 1.x and 2.2
+    // wait, and fit in the 0.82 s of BIOS 2.3.
+    bool longer_wait = wait_pass_cycles > 13;
     worst_flash_write(&FLASH_TYPICAL, 1, true);
     worst_flash_write(&FLASH_TYPICAL, 2, true);
     worst_flash_write(&FLASH_WORST, 1, true);
-    worst_flash_write(&FLASH_WORST, 2, false);
+    worst_flash_write(&FLASH_WORST, 2, longer_wait);
     sd_write(&SD_TYPICAL, 2, true);
     sd_write(&SD_SDHC_WORST, 1, true);
     sd_write(&SD_SDHC_WORST, 2, true);
     sd_write(&SD_SDXC_WORST, 1, true);
-    sd_write(&SD_SDXC_WORST, 2, false);
+    sd_write(&SD_SDXC_WORST, 2, longer_wait);
 }
 
 static void table(void)
 {
-    printf("\n%s: busy times against the BIOS's wait (65536 polls of 13 cycles)\n", rom_name);
+    printf("\n%s: busy times against the BIOS's wait (65536 polls of %d cycles)\n", rom_name, wait_pass_cycles);
     printf("  %-32s %5s %12s %12s  %s\n", "case", "MHz", "longest ms", "limit ms", "BIOS");
     for (int i = 0; i < row_count; i++)
         printf("  %-32s %5g %12.1f %12.1f  %s\n", rows[i].what, rows[i].mhz, rows[i].longest_us / 1000.0,
@@ -450,6 +454,8 @@ int main(int argc, char **argv)
     }
     fclose(f);
     rom_name = strrchr(argv[1], '/') ? strrchr(argv[1], '/') + 1 : argv[1];
+    int major = 0, minor = 0;
+    if (sscanf(rom_name, "BIOS-%d.%d", &major, &minor) == 2 && major == 2 && minor >= 3) wait_pass_cycles = 25;
     printf("%s\n", rom_name);
 
     if (rig) {

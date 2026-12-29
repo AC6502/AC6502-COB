@@ -43,16 +43,17 @@ firmware's first instruction (`tests/bench/README.md`).
 ## The tests
 
 - `test_bios` runs every case on one ROM, at 1 MHz and 2 MHz, and ends with the table of busy times against the
-  BIOS's wait. That wait is 65,536 polls of 13 cycles: 852 ms at 1 MHz and 426 ms at 2 MHz. CTest runs it on
-  both ROMs (`bios_1.8`, `bios_2.2.0`).
+  BIOS's wait. That wait is 65,536 polls. BIOS 1.x takes 13 cycles a poll, so it waits 852 ms at 1 MHz and 426 ms at
+  2 MHz; BIOS 2.3 takes 25, so 1,638 ms and 819 ms. The test tells them apart by the ROM's file name. CTest runs it on
+  both ROMs (`bios_1.9`, `bios_2.3.0`).
 - `cffs_interop.py` checks the disk format against [cffs](https://github.com/AC6502/AC6502-CFFS), whose images are the
   format's reference. An image cffs writes is read through the BIOS, and files the BIOS saves, on the SD card and
   on the built-in drive, list and extract with cffs. CTest runs it when `cffs` and Python 3 are on the PATH
-  (`cffs_1.8`, `cffs_2.2.0`).
+  (`cffs_1.9`, `cffs_2.3.0`).
 - `bios_cli` runs the machine from the command line, for trying things by hand:
 
   ```sh
-  build/host/tests/bios/bios_cli tests/bios/roms/BIOS-2.2.0.bin '10 PRINT "HI"' 'SAVE "HI"' 'DIR'
+  build/host/tests/bios/bios_cli tests/bios/roms/BIOS-2.3.0.bin '10 PRINT "HI"' 'SAVE "HI"' 'DIR'
   ```
 
 ## On a rig: the real media, the real bus
@@ -67,8 +68,8 @@ sector in one round trip, so a run of both ROMs takes seconds.
   timing run there, and end with the real media's longest busy times:
 
   ```sh
-  build/host/tests/bios/test_bios tests/bios/roms/BIOS-2.2.0.bin --rig auto
-  python3 tests/bios/cffs_interop.py --cli build/host/tests/bios/bios_cli --rom tests/bios/roms/BIOS-2.2.0.bin --rig auto
+  build/host/tests/bios/test_bios tests/bios/roms/BIOS-2.3.0.bin --rig auto
+  python3 tests/bios/cffs_interop.py --cli build/host/tests/bios/bios_cli --rom tests/bios/roms/BIOS-2.3.0.bin --rig auto
   ```
 
   `bios_cli` takes `--rig`, `--no-card`, `--put FILE` (an image onto the medium, through the controller) and
@@ -90,8 +91,8 @@ was rebuilt from its tag with `make` and matched the binary tracked there byte f
 
 | File | For | Tag | Commit | SHA-256 |
 |---|---|---|---|---|
-| `roms/BIOS-1.8.bin` | the COB (Storage Card Pro) | `v1.8` | `932021a` | `0343d53e8f073cd515e67fbfd344641d1a5a35d5f903bbdd69564e97d4a3aa51` |
-| `roms/BIOS-2.2.0.bin` | the ACE (ACE SD Adapter) | `v2.2.0` | `1603ed1` | `ff71d4182e9810932205645383e831dc50f5c2f84edeec5512dc42f351b62181` |
+| `roms/BIOS-1.9.bin` | the COB (Storage Card Pro) | `v1.9` | `382dd25` | `0c33cdbf62e9d8d3455825692df7ff655789ee1717500b62d595c565dacc4195` |
+| `roms/BIOS-2.3.0.bin` | the ACE (ACE SD Adapter) | `v2.3.0` | `b40ccd8` | `b123322bbbe026a8ce0d914545df80173a4cda2f731860e052d6e107d20dad44` |
 
 To take a new BIOS, copy its `BIOS.bin` here under its version and add it to the `foreach` in `CMakeLists.txt`.
 

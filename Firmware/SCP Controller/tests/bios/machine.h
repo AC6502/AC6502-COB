@@ -128,7 +128,8 @@ uint8_t machine_peek(const machine_t *m, uint16_t addr);
 // The longest busy time logged since job index `from`, for ops matching `op` (0: any).
 uint32_t machine_longest(const machine_t *m, size_t from, uint8_t op);
 
-// The BIOS's wait for BSY (StWaitReady, StWaitDrq): 65536 passes of 13 cycles.
-#define BIOS_WAIT_CYCLES (65536.0 * 13.0)
+// The BIOS's wait for BSY (StWaitReady, StWaitDrq) is 65536 passes: of 25 cycles from
+// BIOS 2.3, which reads the status through a subroutine, and of 13 in 1.x and before 2.3.
+#define BIOS_WAIT_PASSES 65536.0
 // The BIOS's boot probe (StProbeWait): CF_PROBE_LIMIT 30000 polls of 100 cycles.
 #define BIOS_PROBE_CYCLES (30000.0 * 100.0)

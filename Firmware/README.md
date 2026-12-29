@@ -44,7 +44,7 @@ See [Firmware/PS2 Keyboard Controller/README.md](PS2%20Keyboard%20Controller/REA
 ## SCP Controller
 [`SCP Controller/`](SCP%20Controller/)
 
-Firmware for the Raspberry Pi Pico 2 on the Storage Card Pro 1.1, version 1.0.0. The card answers on the bus as the Storage Card's CompactFlash card does, so the stock BIOS can use an SD card, or the card's built-in flash drive when no SD card is in. `SCP Controller.uf2` in the folder is the build to flash: hold the Pico 2's BOOTSEL button, plug it into a computer, and copy the file onto the drive that appears.
+Firmware for the Raspberry Pi Pico 2 on the Storage Card Pro 1.1, version 1.0.1. The card answers on the bus as the Storage Card's CompactFlash card does, so the stock BIOS can use an SD card, or the card's built-in flash drive when no SD card is in. `SCP Controller.uf2` in the folder is the build to flash: hold the Pico 2's BOOTSEL button, plug it into a computer, and copy the file onto the drive that appears.
 
 **Untested on a card.** It's tested on Pico 2 test rigs, on real SD cards and flash and through its bus, but it hasn't yet answered a real 6502: no Rev 1.1 card has been made. The ACE SD Adapter 1.1 in [AC6502-ACE](https://github.com/AC6502/AC6502-ACE) has the same circuit, and its ASDA Controller is a copy of this firmware.
 

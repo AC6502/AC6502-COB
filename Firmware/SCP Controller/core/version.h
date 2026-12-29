@@ -3,4 +3,4 @@
 // on a made board comes as a new version, in both copies.
 #pragma once
 
-#define FW_VERSION "1.0.0"
+#define FW_VERSION "1.0.1"

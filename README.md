@@ -42,8 +42,8 @@ A COB is the boards you choose. The recommended build:
   Storage Card, the Sound Card and the GPIO Card.
 - **Keyboard Encoder Helper and Keyboard Helper:** the keyboard, on the GPIO Card.
 - **Joystick Helper or GPIO Helper:** the joysticks, on the GPIO Card.
-- **Paddle Helper:** a pair of paddles for programs of your own, on the Sound Card or the GPIO Card. It hasn't been made
-  yet, and its firmware has run only in simulation.
+- **Paddle Helper:** a pair of paddles for programs of your own, on the Sound Card or the GPIO Card. The first boards
+  are on order, and its firmware has run only in simulation.
 - **The rest are optional:** the LCD, Blinkenlights and Prototype Cards, and the GPIO Breadboard, Clock, DB25,
   Breadboard, Mega, PS2 and VERA Helpers. The CPU Card Pro, a 65816, and the Storage Card Pro, an SD card, haven't
   been made yet.

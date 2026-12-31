@@ -48,7 +48,7 @@ NEEDS = {
     ('PS2 Helper', '1.0'): OWN_TOP + '. Change 12 is optional', ('PS2 Helper', '1.1'): 'Nothing by hand',
     ('Keyboard Helper', '1.0'): 'Nothing', ('Keyboard Helper', '1.1'): 'Nothing by hand',
     ('Joystick Helper', '1.0'): OWN_TOP, ('Joystick Helper', '1.1'): 'Nothing by hand',
-    ('Paddle Helper', '1.1'): 'Nothing by hand. Never made, and its firmware has run only in simulation',
+    ('Paddle Helper', '1.1'): 'Nothing by hand. Never built, and its firmware has run only in simulation',
     ('GPIO Helper', '1.0'): OWN_TOP, ('GPIO Helper', '1.1'): 'Nothing by hand',
     ('GPIO Breadboard Helper', '1.0'): 'Nothing', ('GPIO Breadboard Helper', '1.1'): 'Nothing by hand',
     ('Clock Helper', '1.0'): OWN_TOP, ('Clock Helper', '1.1'): 'Nothing by hand',

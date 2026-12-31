@@ -51,7 +51,7 @@ Firmware for the ATmega328 on the Paddle Helper. Provides:
 - Three bytes on a GPIO port, one for each request from the 65C02
 - A test program for the 65C02, which shows the paddles read by the SID and by the helper
 
-**Tested in simulation only:** no Paddle Helper has been made yet.
+**Tested in simulation only:** no Paddle Helper has been built yet.
 
 See [Firmware/PH Controller/README.md](PH%20Controller/README.md) for how a program reads the paddles, and for setup.
 

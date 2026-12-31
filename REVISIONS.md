@@ -59,7 +59,7 @@ Every revision of every board in this repository, and what is known about each. 
 | Memory Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
 | PS2 Helper | 1.0 | Made, matches order | **Tested** | Y61 | 2025-10-06 | `0969243` | 4 | 100×50 | 5.32–6.25 mm | yes | yes |  |
 | PS2 Helper | 1.1 | Drawn | **Proven design**: resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |  |  |  | — | 100×50 | 6 mm | yes | yes |  |
-| Paddle Helper | 1.1 | Drawn | **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation |  |  |  | — | 100×50 | 6 mm | — | — |  |
+| Paddle Helper | 1.1 | Ordered | **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation |  |  |  | — | 100×50 | 6 mm | — | — | JLCPCB order Y109, 2026-12-31 (PCBs only); not yet arrived |
 | Prototype Card | 1.0 | Made, matches order | **Tested** | Y22 | 2024-04-03 | `da975a6` | 4 | 100×57.62 | — | — | — |  |
 | Prototype Card | 1.1 | Drawn | **Proven design**: the bare card edge only |  |  |  | — | 100×57.62 | — | — | — |  |
 | RAM Card | 1.0 | Made, matches order | **Tested** | Y69 | 2025-10-28 | `9b9e95d` | 4 | 100×57.62 | — | — | — |  |
@@ -378,7 +378,7 @@ The backplane carries no decoupling capacitors, as on the other backplanes: ever
 
 ### Paddle Helper
 
-**Rev 1.1** (drawn, not yet made)
+**Rev 1.1** (ordered 2026-12-31, JLCPCB order Y109; not yet arrived)
 
 - A new board, numbered 1.1 as every new board is: a pair of Commodore-style paddles on a DB-9, read by the SID or by the helper's own ATmega328 (owner, 2026-12-31). The outline and the mounting holes are the PS2 Helper 1.1's.
 - The ATmega328, its 16 MHz crystal and its reset are the PS2 Helper's circuit, and the DB-9 is the Joystick Helper's part. J1 carries a whole GPIO port: the eight data lines, `READY` to the 65C22's `CA1` or `CB1`, and `REQUEST` from its `CA2` or `CB2`. The firmware doesn't use `READY`: on an ACE the keyboard controller drives that line too.

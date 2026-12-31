@@ -4,7 +4,7 @@ Firmware for the ATmega328 on the [Paddle Helper](../../Hardware/README.md). It 
 and their buttons, and hands them to the 65C02 as three bytes on a GPIO port.
 
 **Tested in simulation only.** The firmware has run on a simulated ATmega328 with simulated paddles, and with an emulated
-65C02 running the test program below. It hasn't run on a real chip yet, and no Paddle Helper has been made.
+65C02 running the test program below. It hasn't run on a real chip yet, and no Paddle Helper has been built.
 
 The other way to read paddles, through the SID, doesn't use this firmware: set the helper's jumpers to `SID`, and read
 `$9819` and `$981A`.

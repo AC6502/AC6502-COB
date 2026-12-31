@@ -167,7 +167,6 @@
   "COB|Mega Helper|1.1",
   "COB|Memory Card|1.1",
   "COB|PS2 Helper|1.1",
-  "COB|Paddle Helper|1.1",
   "COB|Prototype Card|1.1",
   "COB|RAM Card|1.1",
   "COB|RTC Card|1.1",
@@ -183,7 +182,9 @@
  "never": [
   "COB|CPU Card Pro|1.1"
  ],
- "ordered": {},
+ "ordered": {
+  "COB|Paddle Helper|1.1": "JLCPCB order Y109, 2026-12-31 (PCBs only); not yet arrived"
+ },
  "made_unchecked": {
   "COB|RTC Adapter|1.1": "JLCPCB order Y103, 2026-11-28 (PCBs only), made and on hand (owner, 2026-12-14); JLCPCB's copy of its files can't be downloaded, so it isn't compared"
  },

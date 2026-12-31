@@ -62,7 +62,7 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 | [Memory Card](#memory-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge only |
 | [PS2 Helper](#ps2-helper) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [PS2 Helper](#ps2-helper) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |
-| [Paddle Helper](#paddle-helper) | 1.1 | Rev 1.1 | Drawn, not made yet | **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation |
+| [Paddle Helper](#paddle-helper) | 1.1 | Rev 1.1 | Ordered, not tested yet | **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation |
 | [Prototype Card](#prototype-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [Prototype Card](#prototype-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge only |
 | [RAM Card](#ram-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
@@ -205,7 +205,7 @@ How to build each board, where it needs more than its parts list.
 
 **Paddle Helper**
 
-**Untested: no board has been made, and the ATmega328's firmware has run only in simulation.** The way through the SID doesn't use the ATmega328, which can be left out for it.
+**Untested: no board has been built, and the ATmega328's firmware has run only in simulation.** The way through the SID doesn't use the ATmega328, which can be left out for it.
 - **Through the SID:** wire J3 to the `PADDLES` header on a Sound Card 1.1, an ACE Board or a VCS Board, pin 1 to pin 1, and fit the shunts on J4 and J5 beside `SID`.
 - **Through a GPIO port:** program U1 with the [PH Controller](Firmware/PH%20Controller/README.md) firmware, run a ribbon cable from J1 to a port on the GPIO Card, and fit the shunts beside `328`.
 - **With both cables connected,** both must go to the same machine: the helper joins their 5 V lines.
@@ -1190,7 +1190,7 @@ Cart files: [digikey.csv](BOM/PS2%20Helper/Rev%201.0/digikey.csv), [mouser.csv](
 
 ### Paddle Helper Rev 1.1
 
-Drawn, not made yet. **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation.
+Ordered, not tested yet. **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation.
 
 Cart files: [digikey.csv](BOM/Paddle%20Helper/Rev%201.1/digikey.csv), [mouser.csv](BOM/Paddle%20Helper/Rev%201.1/mouser.csv)
 

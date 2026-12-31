@@ -52,7 +52,7 @@ that reason.
 
 **`Hardware/Video Card/`** — Composite video output via TMS9918A Video Display Processor with 16KB video RAM.
 
-**`Hardware/Sound Card/`** — 3-voice SID audio output via ARMSID module with RCA line-level output.
+**`Hardware/Sound Card/`** — 3-voice SID audio output via ARMSID module with RCA line-level output. Rev 1.1 adds a header for the SID's paddle inputs, `PADDLES` (J6).
 
 **`Hardware/Storage Card/`** — CompactFlash storage interface supporting up to 128GB via IDE-compatible protocol.
 

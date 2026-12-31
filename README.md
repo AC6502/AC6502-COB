@@ -87,7 +87,7 @@ Each revision carries one of three labels:
 | RTC Card | 1.1 | **Proven design** | The bare card edge, and JP2 and JP3 removed, wired as Rev 1.0 ships them. The DS1501 option at U1, with its crystal `Y1`, is untested. |
 | Serial Card | 1.1 | **Proven design** | Silkscreen text and the bare card edge. |
 | Serial Card Pro | 1.1 | **Proven design** | The DB-9 moved to KiCad's standard footprint (the same connector), tracks rerouted, silkscreen, the bare card edge. |
-| Sound Card | 1.1 | **Proven design** | Silkscreen text, the bare card edge, and a second RCA jack on the same signal, as on the ACE. |
+| Sound Card | 1.1 | **Proven design** | Silkscreen text, the bare card edge, and, both as on the ACE, a second RCA jack on the same signal and a header for the SID's paddle inputs. |
 | Storage Card | 1.1 | **Proven design** | The bare card edge only. |
 | Storage Card Pro | 1.1 | **Untested** | Redesigned: an SD card the stock BIOS takes for CompactFlash, with a built-in drive. Not yet made. Its circuit and firmware are the ACE SD Adapter 1.1's, Tested on an ACE (AC6502-ACE, 2026-12-09). |
 | VERA Helper | 1.1 | **Proven design** | Mounting holes, capacitor pitch, JP2 ships open, JP1 and JP3 removed and wired as Rev 1.0 ships them. |

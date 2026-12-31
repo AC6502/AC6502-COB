@@ -78,7 +78,7 @@ that reason.
 
 **`Hardware/Joystick Helper/`** — One Atari 2600-style joystick port: a DB-9 (J2) wired to a GPIO port header (J1), with a 1k pull-up on each of its eight lines.
 
-**`Hardware/Paddle Helper/`** — A pair of Commodore-style paddles on one DB-9 (J2), read in either of two ways: by the SID, through a header (J3) that matches the `PADDLES` header on the Sound Card, or by the helper's own ATmega328, which hands the readings to the 65C22 over a GPIO port (J1). A shunt on J4 and one on J5 choose the way for each paddle. The BIOS doesn't use it, so a program reads the paddles itself. R2, 1k in the DB-9's 5 V line, limits the current when a paddle is turned to zero. It also protects the machine if a two-button joystick is plugged in by mistake: such a stick's second button joins pin 7, a paddle's 5 V, to ground.
+**`Hardware/Paddle Helper/`** — A pair of Commodore-style paddles on one DB-9 (J2), read in either of two ways: by the SID, through a header (J3) that matches the `PADDLES` header on the Sound Card, or by the helper's own ATmega328, running the [PH Controller](../Firmware/PH%20Controller/README.md) firmware, which hands the readings to the 65C22 over a GPIO port (J1). A shunt on J4 and one on J5 choose the way for each paddle. The BIOS doesn't use it, so a program reads the paddles itself. R2, 1k in the DB-9's 5 V line, limits the current when a paddle is turned to zero. It also protects the machine if a two-button joystick is plugged in by mistake: such a stick's second button joins pin 7, a paddle's 5 V, to ground.
 
 **`Hardware/Clock Helper/`** — Manual clock control providing single-step, free-run, and halt modes for debugging real CPU systems.
 

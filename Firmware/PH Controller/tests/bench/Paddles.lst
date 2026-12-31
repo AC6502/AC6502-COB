@@ -1,0 +1,418 @@
+ca65 V2.19 - Git 547d92358
+Main file   : Paddles.asm
+Current file: Paddles.asm
+
+000000r 1               ; =============================================================================
+000000r 1               ;   Paddles: the Paddle Helper's test program
+000000r 1               ; =============================================================================
+000000r 1               ;   Shows a pair of paddles read both ways, ten times a second: by the SID, and
+000000r 1               ;   by the Paddle Helper's ATmega328 on a GPIO port. S takes 10,000 readings
+000000r 1               ;   and says how many were bad and how far each paddle wandered.
+000000r 1               ;
+000000r 1               ;   Runs from BASIC on BIOS 1.9 or 2.3.0, or later, on the screen or over
+000000r 1               ;   serial. ReadSet and Ask are the part to copy into a program of your own.
+000000r 1               ; =============================================================================
+000000r 1               
+000000r 1               .setcpu "65C02"
+000000r 1               
+000000r 1               ; --- The Kernal ---
+000000r 1               Chrout        := $A000        ; Print A
+000000r 1               ReadBuffer    := $A009        ; A = the next key typed
+000000r 1               BufferSize    := $A00C        ; A = how many are waiting
+000000r 1               SysDelay      := $A075        ; Wait A (low), X (high) hundredths of a second
+000000r 1               PrintStr      := $A090        ; Print the string at A (low), Y (high)
+000000r 1               PrintCRLF     := $A093
+000000r 1               PrintDecU16   := $A096        ; Print A (low), X (high) in decimal
+000000r 1               KBDisable     := $A099        ; Take the GPIO ports from the keyboard
+000000r 1               KBEnable      := $A09C        ; Give them back
+000000r 1               HW_PRESENT    := $030D        ; What the BIOS found
+000000r 1               HW_GPIO       = %00100000
+000000r 1               HW_SID        = %01000000
+000000r 1               
+000000r 1               ; --- The hardware ---
+000000r 1               GPIO_PORTB    := $9400        ; and GPIO_PORTA is the byte after it
+000000r 1               GPIO_PCR      := $940C
+000000r 1               SID_PADDLE_X  := $9819
+000000r 1               SID_PADDLE_Y  := $981A
+000000r 1               
+000000r 1               SETS          = 10000         ; How many S takes
+000000r 1               
+000000r 1               .segment "CODE"
+000000r 1               
+000000r 1  0A 08 0A 00    .byte $0A, $08, $0A, $00, $A5, "2060", $00, $00, $00   ; 10 SYS 2060
+000004r 1  A5 32 30 36  
+000008r 1  30 00 00 00  
+00000Cr 1               
+00000Cr 1               Start:
+00000Cr 1  9C rr rr       stz Port
+00000Fr 1  A9 rr          lda #<Title
+000011r 1  A0 rr          ldy #>Title
+000013r 1  20 90 A0       jsr PrintStr
+000016r 1               
+000016r 1               Live:
+000016r 1  20 rr rr       jsr ReadSid
+000019r 1  20 rr rr       jsr ReadSet
+00001Cr 1  08             php
+00001Dr 1  AD rr rr       lda SidX
+000020r 1  AE rr rr       ldx SidY
+000023r 1  AC rr rr       ldy HasSid
+000026r 1  20 rr rr       jsr PrintPair
+000029r 1  20 rr rr       jsr Space
+00002Cr 1  20 rr rr       jsr Space
+00002Fr 1  28             plp
+000030r 1  B0 10          bcs @NoHelper
+000032r 1  AD rr rr       lda PaddleX
+000035r 1  AE rr rr       ldx PaddleY
+000038r 1  A0 01          ldy #1
+00003Ar 1  20 rr rr       jsr PrintPair
+00003Dr 1  20 rr rr       jsr PrintButtons
+000040r 1  80 07          bra @EndLine
+000042r 1               @NoHelper:
+000042r 1  A9 rr          lda #<NoHelper
+000044r 1  A0 rr          ldy #>NoHelper
+000046r 1  20 90 A0       jsr PrintStr
+000049r 1               @EndLine:
+000049r 1  A9 0D          lda #$0D                    ; Back to the start of the same line
+00004Br 1  20 00 A0       jsr Chrout
+00004Er 1  A9 0A          lda #10
+000050r 1  A2 00          ldx #0
+000052r 1  20 75 A0       jsr SysDelay
+000055r 1  20 0C A0       jsr BufferSize
+000058r 1  F0 BC          beq Live
+00005Ar 1  20 09 A0       jsr ReadBuffer
+00005Dr 1  29 DF          and #$DF                    ; Capitals and small letters alike
+00005Fr 1  C9 50          cmp #'P'
+000061r 1  F0 0C          beq OtherPort
+000063r 1  C9 53          cmp #'S'
+000065r 1  F0 1B          beq Soak
+000067r 1  C9 51          cmp #'Q'
+000069r 1  D0 AB          bne Live
+00006Br 1  20 93 A0       jsr PrintCRLF
+00006Er 1  60             rts
+00006Fr 1               
+00006Fr 1               OtherPort:
+00006Fr 1  20 93 A0       jsr PrintCRLF
+000072r 1  AD rr rr       lda Port
+000075r 1  49 01          eor #1
+000077r 1  8D rr rr       sta Port
+00007Ar 1  20 rr rr       jsr PrintPort
+00007Dr 1  20 93 A0       jsr PrintCRLF
+000080r 1  80 94          bra Live
+000082r 1               
+000082r 1               ; -----------------------------------------------------------------------------
+000082r 1               ;   S: SETS readings, as fast as they come
+000082r 1               ; -----------------------------------------------------------------------------
+000082r 1               Soak:
+000082r 1  20 93 A0       jsr PrintCRLF
+000085r 1  A9 rr          lda #<Reading
+000087r 1  A0 rr          ldy #>Reading
+000089r 1  20 90 A0       jsr PrintStr
+00008Cr 1  A2 03          ldx #3
+00008Er 1               @Clear:
+00008Er 1  9E rr rr       stz Most,x
+000091r 1  A9 FF          lda #$FF
+000093r 1  9D rr rr       sta Least,x
+000096r 1  CA             dex
+000097r 1  10 F5          bpl @Clear
+000099r 1  9C rr rr       stz Bad
+00009Cr 1  9C rr rr       stz Bad+1
+00009Fr 1  A9 10          lda #<SETS
+0000A1r 1  8D rr rr       sta Count
+0000A4r 1  A9 27          lda #>SETS
+0000A6r 1  8D rr rr       sta Count+1
+0000A9r 1               
+0000A9r 1  80 36          bra @Next
+0000ABr 1               
+0000ABr 1               @BadSet:
+0000ABr 1  EE rr rr       inc Bad
+0000AEr 1  D0 03          bne @Wait
+0000B0r 1  EE rr rr       inc Bad+1
+0000B3r 1               @Wait:
+0000B3r 1  A9 02          lda #2                      ; 20 ms, and the helper is ready to start again
+0000B5r 1  A2 00          ldx #0
+0000B7r 1  20 75 A0       jsr SysDelay
+0000BAr 1  AD rr rr       lda Bad+1
+0000BDr 1  D0 2F          bne @Sid
+0000BFr 1  AD rr rr       lda Bad
+0000C2r 1  C9 14          cmp #20
+0000C4r 1  D0 28          bne @Sid
+0000C6r 1  AD rr rr       lda Count+1                 ; The first 20 all bad: there's nothing there
+0000C9r 1  C9 26          cmp #>(SETS - 19)
+0000CBr 1  D0 21          bne @Sid
+0000CDr 1  AD rr rr       lda Count
+0000D0r 1  C9 FD          cmp #<(SETS - 19)
+0000D2r 1  D0 1A          bne @Sid
+0000D4r 1  A9 rr          lda #<NoHelper
+0000D6r 1  A0 rr          ldy #>NoHelper
+0000D8r 1  20 90 A0       jsr PrintStr
+0000DBr 1  20 93 A0       jsr PrintCRLF
+0000DEr 1  4C rr rr       jmp Live
+0000E1r 1               
+0000E1r 1               @Next:
+0000E1r 1  20 rr rr       jsr ReadSid
+0000E4r 1  20 rr rr       jsr ReadSet
+0000E7r 1  B0 C2          bcs @BadSet
+0000E9r 1  A2 01          ldx #1                      ; The helper's two, then the SID's
+0000EBr 1  20 rr rr       jsr Track
+0000EEr 1               @Sid:
+0000EEr 1  A2 03          ldx #3
+0000F0r 1  20 rr rr       jsr Track
+0000F3r 1  AD rr rr       lda Count
+0000F6r 1  D0 03          bne @Low
+0000F8r 1  CE rr rr       dec Count+1
+0000FBr 1               @Low:
+0000FBr 1  CE rr rr       dec Count
+0000FEr 1  AD rr rr       lda Count
+000101r 1  0D rr rr       ora Count+1
+000104r 1  F0 03          beq @Done
+000106r 1  4C rr rr       jmp @Next
+000109r 1               @Done:
+000109r 1  AD rr rr       lda Bad
+00010Cr 1  AE rr rr       ldx Bad+1
+00010Fr 1  20 96 A0       jsr PrintDecU16
+000112r 1  A9 rr          lda #<BadMsg
+000114r 1  A0 rr          ldy #>BadMsg
+000116r 1  20 90 A0       jsr PrintStr
+000119r 1  A2 00          ldx #0
+00011Br 1               @Row:
+00011Br 1  DA             phx
+00011Cr 1  8A             txa
+00011Dr 1  0A             asl
+00011Er 1  AA             tax
+00011Fr 1  BD rr rr       lda RowNames,x
+000122r 1  BC rr rr       ldy RowNames+1,x
+000125r 1  20 90 A0       jsr PrintStr
+000128r 1  FA             plx
+000129r 1  DA             phx
+00012Ar 1  BD rr rr       lda Least,x
+00012Dr 1  20 rr rr       jsr Print3
+000130r 1  A9 rr          lda #<To
+000132r 1  A0 rr          ldy #>To
+000134r 1  20 90 A0       jsr PrintStr
+000137r 1  FA             plx
+000138r 1  DA             phx
+000139r 1  BD rr rr       lda Most,x
+00013Cr 1  20 rr rr       jsr Print3
+00013Fr 1  20 93 A0       jsr PrintCRLF
+000142r 1  FA             plx
+000143r 1  E8             inx
+000144r 1  E0 04          cpx #4
+000146r 1  D0 D3          bne @Row
+000148r 1  4C rr rr       jmp Live
+00014Br 1               
+00014Br 1               ; Widen paddle X's (Values,x - 1) and Y's (Values,x) range to take in what they read
+00014Br 1               Track:
+00014Br 1  20 rr rr       jsr @One
+00014Er 1  CA             dex
+00014Fr 1               @One:
+00014Fr 1  BD rr rr       lda Values,x
+000152r 1  DD rr rr       cmp Least,x
+000155r 1  B0 03          bcs @NotLess
+000157r 1  9D rr rr       sta Least,x
+00015Ar 1               @NotLess:
+00015Ar 1  DD rr rr       cmp Most,x
+00015Dr 1  90 03          bcc @NotMore
+00015Fr 1  9D rr rr       sta Most,x
+000162r 1               @NotMore:
+000162r 1  60             rts
+000163r 1               
+000163r 1               ; -----------------------------------------------------------------------------
+000163r 1               ;   ReadSet: the paddles and their buttons, from the Paddle Helper
+000163r 1               ; -----------------------------------------------------------------------------
+000163r 1               ;   In:  Port = 0 for port A, 1 for port B
+000163r 1               ;   Out: C = 0 and PaddleX, PaddleY, Buttons; or C = 1, no answer or out of step
+000163r 1               ;        Buttons: bit 0 X's and bit 1 Y's, 1 when it is down;
+000163r 1               ;                 bits 2 and 3, 1 when paddle X and paddle Y are plugged in
+000163r 1               ;   Out of step, or after stopping partway, wait 20 ms before the next.
+000163r 1               ; -----------------------------------------------------------------------------
+000163r 1               ReadSet:
+000163r 1  20 99 A0       jsr KBDisable               ; CA2 and CB2 high, and the port let go
+000166r 1  20 rr rr       jsr Ask
+000169r 1  8D rr rr       sta PaddleX
+00016Cr 1  20 rr rr       jsr Ask
+00016Fr 1  8D rr rr       sta PaddleY
+000172r 1  20 rr rr       jsr Ask
+000175r 1  8D rr rr       sta Buttons
+000178r 1  20 9C A0       jsr KBEnable                ; CA2 and CB2 low: the helper lets the port go
+00017Br 1  AD rr rr       lda Buttons
+00017Er 1  29 F0          and #$F0
+000180r 1  C9 A0          cmp #$A0                    ; The third byte always has 1010 on top
+000182r 1  18             clc
+000183r 1  F0 01          beq @Good
+000185r 1  38             sec
+000186r 1               @Good:
+000186r 1  60             rts
+000187r 1               
+000187r 1               ; Ask the helper for a byte: a short low on CA2 or CB2. An interrupt mustn't
+000187r 1               ; stretch the pulse past 16 us. The helper answers within 10 us, but the low
+000187r 1               ; also wakes the ACE's keyboard controller, which has 100 us to let the port go
+000187r 1               ; again. So this waits 250 cycles, as the BIOS does before it reads a joystick.
+000187r 1               Ask:
+000187r 1  AE rr rr       ldx Port
+00018Ar 1  08             php
+00018Br 1  78             sei
+00018Cr 1  BD rr rr       lda PulseLow,x
+00018Fr 1  8D 0C 94       sta GPIO_PCR
+000192r 1  A9 EE          lda #$EE                    ; Both high again: 6 cycles low
+000194r 1  8D 0C 94       sta GPIO_PCR
+000197r 1  28             plp
+000198r 1  A9 32          lda #50
+00019Ar 1               @Wait:
+00019Ar 1  3A             dec a
+00019Br 1  D0 FD          bne @Wait
+00019Dr 1  8A             txa
+00019Er 1  49 01          eor #1
+0001A0r 1  AA             tax                         ; Port A is at $9401 and port B at $9400
+0001A1r 1  BD 00 94       lda GPIO_PORTB,x
+0001A4r 1  60             rts
+0001A5r 1               
+0001A5r 1  EC CE        PulseLow: .byte $EC, $CE      ; CA2 low, CB2 high; CA2 high, CB2 low
+0001A7r 1               
+0001A7r 1               ; The SID's two paddle registers
+0001A7r 1               ReadSid:
+0001A7r 1  AD 19 98       lda SID_PADDLE_X
+0001AAr 1  8D rr rr       sta SidX
+0001ADr 1  AD 1A 98       lda SID_PADDLE_Y
+0001B0r 1  8D rr rr       sta SidY
+0001B3r 1  AD 0D 03       lda HW_PRESENT
+0001B6r 1  29 40          and #HW_SID
+0001B8r 1  8D rr rr       sta HasSid
+0001BBr 1  60             rts
+0001BCr 1               
+0001BCr 1               ; -----------------------------------------------------------------------------
+0001BCr 1               ;   Printing
+0001BCr 1               ; -----------------------------------------------------------------------------
+0001BCr 1               ; A and X as "nnn nnn", or dashes when Y is 0
+0001BCr 1               PrintPair:
+0001BCr 1  C0 00          cpy #0
+0001BEr 1  F0 0A          beq @None
+0001C0r 1  DA             phx
+0001C1r 1  20 rr rr       jsr Print3
+0001C4r 1  20 rr rr       jsr Space
+0001C7r 1  68             pla
+0001C8r 1  80 07          bra Print3
+0001CAr 1               @None:
+0001CAr 1  A9 rr          lda #<Dashes
+0001CCr 1  A0 rr          ldy #>Dashes
+0001CEr 1  4C 90 A0       jmp PrintStr
+0001D1r 1               
+0001D1r 1               ; A as three digits
+0001D1r 1               Print3:
+0001D1r 1  A0 30          ldy #'0'
+0001D3r 1               @Hundreds:
+0001D3r 1  C9 64          cmp #100
+0001D5r 1  90 05          bcc @Tens
+0001D7r 1  E9 64          sbc #100
+0001D9r 1  C8             iny
+0001DAr 1  80 F7          bra @Hundreds
+0001DCr 1               @Tens:
+0001DCr 1  48             pha
+0001DDr 1  98             tya
+0001DEr 1  20 00 A0       jsr Chrout
+0001E1r 1  68             pla
+0001E2r 1  A0 30          ldy #'0'
+0001E4r 1               @TensLoop:
+0001E4r 1  C9 0A          cmp #10
+0001E6r 1  90 05          bcc @Ones
+0001E8r 1  E9 0A          sbc #10
+0001EAr 1  C8             iny
+0001EBr 1  80 F7          bra @TensLoop
+0001EDr 1               @Ones:
+0001EDr 1  48             pha
+0001EEr 1  98             tya
+0001EFr 1  20 00 A0       jsr Chrout
+0001F2r 1  68             pla
+0001F3r 1  09 30          ora #'0'
+0001F5r 1  4C 00 A0       jmp Chrout
+0001F8r 1               
+0001F8r 1               ; "  X Y": a letter for each button that is down, then what isn't plugged in
+0001F8r 1               PrintButtons:
+0001F8r 1  20 rr rr       jsr Space
+0001FBr 1  A2 00          ldx #0
+0001FDr 1               @Next:
+0001FDr 1  20 rr rr       jsr Space
+000200r 1  AD rr rr       lda Buttons
+000203r 1  3D rr rr       and Bits,x
+000206r 1  F0 05          beq @Up
+000208r 1  BD rr rr       lda Letters,x
+00020Br 1  80 02          bra @Print
+00020Dr 1               @Up:
+00020Dr 1  A9 2E          lda #'.'
+00020Fr 1               @Print:
+00020Fr 1  20 00 A0       jsr Chrout
+000212r 1  E8             inx
+000213r 1  E0 04          cpx #4
+000215r 1  D0 E6          bne @Next
+000217r 1  60             rts
+000218r 1               
+000218r 1  01 02 04 08  Bits:     .byte %0001, %0010, %0100, %1000
+00021Cr 1  58 59 78 79  Letters:  .byte "XYxy"
+000220r 1               
+000220r 1               PrintPort:
+000220r 1  A9 rr          lda #<PortMsg
+000222r 1  A0 rr          ldy #>PortMsg
+000224r 1  20 90 A0       jsr PrintStr
+000227r 1  AD rr rr       lda Port
+00022Ar 1  18             clc
+00022Br 1  69 41          adc #'A'
+00022Dr 1  4C 00 A0       jmp Chrout
+000230r 1               
+000230r 1               Space:
+000230r 1  A9 20          lda #' '
+000232r 1  4C 00 A0       jmp Chrout
+000235r 1               
+000235r 1               Title:
+000235r 1  0D 0A 50 41    .byte $0D, $0A, "PADDLES", $0D, $0A
+000239r 1  44 44 4C 45  
+00023Dr 1  53 0D 0A     
+000240r 1  50 20 50 4F    .byte "P PORT  S 10000 READINGS  Q QUIT", $0D, $0A, $0D, $0A
+000244r 1  52 54 20 20  
+000248r 1  53 20 31 30  
+000264r 1  54 48 45 20    .byte "THE SID  HELPER   BUTTON IN", $0D, $0A
+000268r 1  53 49 44 20  
+00026Cr 1  20 48 45 4C  
+000281r 1  20 58 20 20    .byte " X   Y    X   Y   X Y    X Y", $0D, $0A, $00
+000285r 1  20 59 20 20  
+000289r 1  20 20 58 20  
+0002A0r 1  4E 4F 20 48  NoHelper: .byte "NO HELPER ANSWERS  ", $00
+0002A4r 1  45 4C 50 45  
+0002A8r 1  52 20 41 4E  
+0002B4r 1  2D 2D 2D 20  Dashes:   .byte "--- ---", $00
+0002B8r 1  2D 2D 2D 00  
+0002BCr 1  50 4F 52 54  PortMsg:  .byte "PORT ", $00
+0002C0r 1  20 00        
+0002C2r 1  52 45 41 44  Reading:  .byte "READING...", $0D, $0A, $00
+0002C6r 1  49 4E 47 2E  
+0002CAr 1  2E 2E 0D 0A  
+0002CFr 1  20 42 41 44  BadMsg:   .byte " BAD", $0D, $0A, $00
+0002D3r 1  0D 0A 00     
+0002D6r 1  20 54 4F 20  To:       .byte " TO ", $00
+0002DAr 1  00           
+0002DBr 1  rr rr rr rr  RowNames: .addr RowHX, RowHY, RowSX, RowSY
+0002DFr 1  rr rr rr rr  
+0002E3r 1  48 45 4C 50  RowHX:    .byte "HELPER X ", $00
+0002E7r 1  45 52 20 58  
+0002EBr 1  20 00        
+0002EDr 1  48 45 4C 50  RowHY:    .byte "HELPER Y ", $00
+0002F1r 1  45 52 20 59  
+0002F5r 1  20 00        
+0002F7r 1  53 49 44 20  RowSX:    .byte "SID X    ", $00
+0002FBr 1  58 20 20 20  
+0002FFr 1  20 00        
+000301r 1  53 49 44 20  RowSY:    .byte "SID Y    ", $00
+000305r 1  59 20 20 20  
+000309r 1  20 00        
+00030Br 1               
+00030Br 1  00           Port:     .byte 0             ; 0 = A, 1 = B
+00030Cr 1  00           Buttons:  .byte 0
+00030Dr 1  00           HasSid:   .byte 0
+00030Er 1  00 00        Bad:      .word 0
+000310r 1  00 00        Count:    .word 0
+000312r 1               Values:
+000312r 1  00           PaddleX:  .byte 0
+000313r 1  00           PaddleY:  .byte 0
+000314r 1  00           SidX:     .byte 0
+000315r 1  00           SidY:     .byte 0
+000316r 1  xx xx xx xx  Least:    .res 4
+00031Ar 1  xx xx xx xx  Most:     .res 4
+00031Ar 1               

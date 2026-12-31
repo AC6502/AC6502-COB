@@ -41,6 +41,20 @@ a VIA the card produces nothing, as the BIOS has no matrix-scanning code.
 
 See [Firmware/PS2 Keyboard Controller/README.md](PS2%20Keyboard%20Controller/README.md) for setup and usage instructions.
 
+## PH Controller
+[`PH Controller/`](PH%20Controller/)
+
+Firmware for the ATmega328 on the Paddle Helper. Provides:
+
+- Two paddles, read as 0 to 255 by timing a capacitor, as the SID does
+- Their two buttons, and whether each paddle is plugged in
+- Three bytes on a GPIO port, one for each request from the 65C02
+- A test program for the 65C02, which shows the paddles read by the SID and by the helper
+
+**Tested in simulation only:** no Paddle Helper has been made yet.
+
+See [Firmware/PH Controller/README.md](PH%20Controller/README.md) for how a program reads the paddles, and for setup.
+
 ## SCP Controller
 [`SCP Controller/`](SCP%20Controller/)
 

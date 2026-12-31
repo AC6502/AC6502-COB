@@ -308,7 +308,7 @@
   ],
   "COB|Paddle Helper|1.1": [
    "Untested",
-   "A new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried either way, and its firmware isn't written yet"
+   "A new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation"
   ],
   "COB|Prototype Card|1.1": [
    "Proven design",

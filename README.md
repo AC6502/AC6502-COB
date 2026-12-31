@@ -43,7 +43,7 @@ A COB is the boards you choose. The recommended build:
 - **Keyboard Encoder Helper and Keyboard Helper:** the keyboard, on the GPIO Card.
 - **Joystick Helper or GPIO Helper:** the joysticks, on the GPIO Card.
 - **Paddle Helper:** a pair of paddles for programs of your own, on the Sound Card or the GPIO Card. It hasn't been made
-  yet, and its firmware isn't written.
+  yet, and its firmware has run only in simulation.
 - **The rest are optional:** the LCD, Blinkenlights and Prototype Cards, and the GPIO Breadboard, Clock, DB25,
   Breadboard, Mega, PS2 and VERA Helpers. The CPU Card Pro, a 65816, and the Storage Card Pro, an SD card, haven't
   been made yet.
@@ -83,7 +83,7 @@ Each revision carries one of three labels:
 | Mega Helper | 1.1 | **Proven design** | JLCPCB's marker removed, J1's reference resized and the logo moved; silkscreen only. |
 | Memory Card | 1.1 | **Proven design** | The bare card edge only. |
 | PS2 Helper | 1.1 | **Proven design** | Resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines. |
-| Paddle Helper | 1.1 | **Untested** | A new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried either way, and its firmware isn't written yet. |
+| Paddle Helper | 1.1 | **Untested** | A new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried on hardware either way, and its firmware has run only in simulation. |
 | Prototype Card | 1.1 | **Proven design** | The bare card edge only. |
 | RAM Card | 1.1 | **Proven design** | The ACE's banked-RAM circuit, tested as the ACE RAM Patch 1.1: a bank latch for each window and a diode chip select (BAT54s in the BAT85s' place). The window decode is Rev 1.0's, and the `LATCH EN` and `BANK ADDR` headers are gone. Tracks rerouted, with the decode check passing in every window. |
 | RTC Adapter | 1.1 | **Tested** | Built and tested. |
@@ -114,7 +114,7 @@ Each revision carries one of three labels:
      Rev 1.0, by its part in the machine, with the thirteen changes the Rev 1.0 boards take beyond their parts lists,
      step by step, then the jumpers, the programmed parts and the first power-on.
 5. **Program the chips:** the BIOS 1.x in the Memory Card's EEPROM, and the firmware for the Keyboard Encoder
-   Helper, and for the PS2 Helper and the Storage Card Pro if you fit them. [Firmware/README.md](Firmware/README.md)
+   Helper, and for the PS2 Helper, the Paddle Helper and the Storage Card Pro if you fit them. [Firmware/README.md](Firmware/README.md)
    has each one.
 6. **House it,** if you like: the base plate, the tops, the helpers' enclosures, the printed parts and the keycap
    legends are in [CAD/README.md](CAD/README.md).

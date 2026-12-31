@@ -213,6 +213,22 @@
  },
  {
   "repo": "COB",
+  "board": "Paddle Helper",
+  "revs": [
+   "1.1"
+  ],
+  "refs": [
+   "J4",
+   "J5"
+  ],
+  "what": "Which chip reads each paddle: J4 for paddle X, J5 for paddle Y.",
+  "shipped": "No shunts.",
+  "do": "Fit one shunt on each. Beside `SID`, pins 1 and 2, the SID reads the paddle through J3. Beside `328`, pins 2 and 3, the ATmega328 reads it for a GPIO port. With no shunt, nothing reads the paddle.",
+  "need": "To run",
+  "shunts": 2
+ },
+ {
+  "repo": "COB",
   "board": "RAM Card",
   "revs": [
    "1.0"

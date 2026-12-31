@@ -62,6 +62,7 @@ Look on the board: the silk prints the revision next to the copyright line. [REV
 | [Memory Card](#memory-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge only |
 | [PS2 Helper](#ps2-helper) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [PS2 Helper](#ps2-helper) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: resistors moved and tracks rerouted, mounting holes, silkscreen, and 10k pull-ups on the PS/2 lines, a textbook circuit not yet tried on these lines |
+| [Paddle Helper](#paddle-helper) | 1.1 | Rev 1.1 | Drawn, not made yet | **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried either way, and its firmware isn't written yet |
 | [Prototype Card](#prototype-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
 | [Prototype Card](#prototype-card) | 1.1 | Rev 1.1 | Drawn, not made yet | **Proven design**: the bare card edge only |
 | [RAM Card](#ram-card) | 1.0 | Rev 1.0 | Made, tested | **Tested** |
@@ -201,6 +202,14 @@ How to build each board, where it needs more than its parts list.
 **Prototype Card**
 
 **Building a Rev 1.0:** nothing to do. Rev 1.1 changes the card edge, which has no solder mask on its tab, and the silkscreen; a Rev 1.0's masked edge works in the slot.
+
+**Paddle Helper**
+
+**Untested: no board has been made, and the ATmega328's firmware isn't written yet.** Until it is, only the way through the SID can be tried, with the ATmega328 left out.
+- **Through the SID:** wire J3 to the `PADDLES` header on a Sound Card 1.1, an ACE Board or a VCS Board, pin 1 to pin 1, and fit the shunts on J4 and J5 beside `SID`.
+- **Through a GPIO port:** a ribbon cable from J1 to a port on the GPIO Card, and the shunts beside `328`.
+- **With both cables connected,** both must go to the same machine: the helper joins their 5 V lines.
+- **Plug only paddles into J2.** A joystick with a second button on pin 7 connects a paddle's 5 V to ground when that button is pressed. R2 limits the current, so nothing is harmed, but the stick won't work.
 
 **PS2 Helper**
 
@@ -1175,6 +1184,33 @@ Cart files: [digikey.csv](BOM/PS2%20Helper/Rev%201.0/digikey.csv), [mouser.csv](
 | U1 | 1 | Socket | IC socket, 28-pin, 0.6 in | [3M5481-ND](https://www.digikey.com/en/products/filter?keywords=3M5481-ND) | [517-4828-6004-CP](https://www.mouser.com/ProductDetail/517-4828-6004-CP) | |
 
 - **U1:** Out of production; eBay is the likely source. Prefer the Keyboard Encoder Helper to the PS2 Helper, which needs this chip. The DIP-28 only: MT8808AP1 is PLCC and does not fit.
+
+
+## Paddle Helper
+
+### Paddle Helper Rev 1.1
+
+Drawn, not made yet. **Untested**: a new board, never built. Its ATmega328 circuit is the PS2 Helper's and its DB-9 is the Joystick Helper's, but reading paddles hasn't been tried either way, and its firmware isn't written yet.
+
+Cart files: [digikey.csv](BOM/Paddle%20Helper/Rev%201.1/digikey.csv), [mouser.csv](BOM/Paddle%20Helper/Rev%201.1/mouser.csv)
+
+| Reference | Qty | Value | Part | Digi-Key | Mouser | Other |
+|---|---|---|---|---|---|---|
+| C1, C2 | 2 | 100nF | KYOCERA AVX SR205C104KAR | [478-3187-ND](https://www.digikey.com/en/products/filter?keywords=478-3187-ND) | [581-SR205C104KAR](https://www.mouser.com/ProductDetail/581-SR205C104KAR) |  |
+| C3, C4 | 2 | 22pF | KYOCERA AVX SR151A220JAR | [478-4846-ND](https://www.digikey.com/en/products/filter?keywords=478-4846-ND) | [581-SR151A220JAR](https://www.mouser.com/ProductDetail/581-SR151A220JAR) |  |
+| C5, C6 | 2 | 1nF | KYOCERA AVX SR155C102KAR | [478-5217-ND](https://www.digikey.com/en/products/filter?keywords=478-5217-ND) | [581-SR155C102KAR](https://www.mouser.com/ProductDetail/581-SR155C102KAR) |  |
+| J1 | 1 | PORT | Adam Tech BHR-12-VUA | [2057-BHR-12-VUA-ND](https://www.digikey.com/en/products/filter?keywords=2057-BHR-12-VUA-ND) | [737-BHR-12-VUA](https://www.mouser.com/ProductDetail/737-BHR-12-VUA) | 2057-BHR-12-VUA-ND |
+| J2 | 1 | PADDLES | Amphenol D09P33E4GX00LF | [609-1481-ND](https://www.digikey.com/en/products/filter?keywords=609-1481-ND) | [649-D09P33E4GX00LF](https://www.mouser.com/ProductDetail/649-D09P33E4GX00LF) |  |
+| J3 | 1 | PADDLES | Pin header 1×4, 2.54 mm, cut from a strip | [S1011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S1011EC-40-ND) | [200-TSW14007TS](https://www.mouser.com/ProductDetail/200-TSW14007TS) |  |
+| J4 | 1 | PADDLE X | Pin header 1×3, 2.54 mm, cut from a strip | [S1011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S1011EC-40-ND) | [200-TSW14007TS](https://www.mouser.com/ProductDetail/200-TSW14007TS) |  |
+| J5 | 1 | PADDLE Y | Pin header 1×3, 2.54 mm, cut from a strip | [S1011EC-40-ND](https://www.digikey.com/en/products/filter?keywords=S1011EC-40-ND) | [200-TSW14007TS](https://www.mouser.com/ProductDetail/200-TSW14007TS) |  |
+| R1, R2 | 2 | 1k | YAGEO MFR-12FTF52-1K | [13-MFR-12FTF52-1KCT-ND](https://www.digikey.com/en/products/filter?keywords=13-MFR-12FTF52-1KCT-ND) | [603-MFR-12FTF52-1K](https://www.mouser.com/ProductDetail/603-MFR-12FTF52-1K) |  |
+| U1 | 1 | ATmega328 | Microchip Technology ATMEGA328P-PU | [ATMEGA328P-PU-ND](https://www.digikey.com/en/products/filter?keywords=ATMEGA328P-PU-ND) | [556-ATMEGA328P-PU](https://www.mouser.com/ProductDetail/556-ATMEGA328P-PU) |  |
+| Y1 | 1 | 16 MHz | ECS Inc. ECS-160-20-4X | [X1103-ND](https://www.digikey.com/en/products/filter?keywords=X1103-ND) | [520-HCU1600-20X](https://www.mouser.com/ProductDetail/520-HCU1600-20X) |  |
+| U1 | 1 | Socket | IC socket, 28-pin, 0.3 in | [3M5480-ND](https://www.digikey.com/en/products/filter?keywords=3M5480-ND) | [517-4828-3004-CP](https://www.mouser.com/ProductDetail/517-4828-3004-CP) | |
+| J4 | 2 | | Shunt, 2.54 mm, white: Amphenol 63429-202LF | [609-2997-ND](https://www.digikey.com/en/products/filter?keywords=609-2997-ND) | [649-63429-202LF](https://www.mouser.com/ProductDetail/649-63429-202LF) |  |
+
+Pin headers are cut from strips, and the cart files count whole strips.
 
 
 ## Prototype Card

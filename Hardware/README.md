@@ -78,6 +78,8 @@ that reason.
 
 **`Hardware/Joystick Helper/`** — One Atari 2600-style joystick port: a DB-9 (J2) wired to a GPIO port header (J1), with a 1k pull-up on each of its eight lines.
 
+**`Hardware/Paddle Helper/`** — A pair of Commodore-style paddles on one DB-9 (J2), read in either of two ways: by the SID, through a header (J3) that matches the `PADDLES` header on the Sound Card, or by the helper's own ATmega328, which hands the readings to the 65C22 over a GPIO port (J1). A shunt on J4 and one on J5 choose the way for each paddle. The BIOS doesn't use it, so a program reads the paddles itself. R2, 1k in the DB-9's 5 V line, limits the current when a paddle is turned to zero. It also protects the machine if a two-button joystick is plugged in by mistake: such a stick's second button joins pin 7, a paddle's 5 V, to ground.
+
 **`Hardware/Clock Helper/`** — Manual clock control providing single-step, free-run, and halt modes for debugging real CPU systems.
 
 **`Hardware/DB25 Helper/`** — GPIO to DB25 connector adapter for external device interfacing.
@@ -142,6 +144,7 @@ Whether each board works with the stock BIOS, and what it takes if not. The stoc
 | Mega Helper | 1.0, 1.1 | **Nothing to support** | An Arduino Mega on the bus, running its own sketch: no registers. | Schematic |
 | Memory Card | 1.0, 1.1 | **Compatible** | The RAM, and the ROM that holds the BIOS. | Schematic |
 | PS2 Helper | 1.0, 1.1 | **Nothing to support** | Feeds a PS/2 keyboard into the Keyboard Encoder Helper's matrix: no registers. | Schematic; [PS2 Keyboard Controller](../Firmware/README.md#ps2-keyboard-controller) |
+| Paddle Helper | 1.1 | **Not used by the BIOS** | Your own software reads the paddles: the BIOS has no paddle support. On a GPIO port it takes the place of the Keyboard Encoder Helper or a joystick there. | Schematic; BIOS 1.x and 2.x `Kernal.asm` |
 | Prototype Card | 1.0, 1.1 | **Nothing to support** | A blank card for a circuit of your own: no registers until you build one. | Schematic |
 | RAM Card | 1.0 | **Compatible** | The BIOS finds both windows, IO 1 (`$8000`) and IO 2 (`$8400`), and BASIC's `BANK` sets the first window's bank. Rev 1.0's one latch gives both windows the same bank number, which matters only to a program that uses the second window itself; see its build note. | BIOS 1.x `Kernal.asm` `ProbeRAM` and BASIC's `BANK`; netlist, `Tests/check-schematics.mjs` |
 | RAM Card | 1.1 | **Compatible** | The BIOS finds both windows, IO 1 (`$8000`) and IO 2 (`$8400`), each with its own bank latch, as on the ACE Board 1.1. Not yet built: its label is in [Which revision to make](../README.md#which-revision-to-make). | BIOS 1.x `Kernal.asm` `ProbeRAM`; netlist, `Tests/check-schematics.mjs` |
@@ -262,6 +265,12 @@ Where a header needs a shunt, the board's BOM lists it.
 |---|---|---|---|---|---|
 | 1.0, 1.1 | J2, JP1, JP2 | `HRDB`: joins the bus's `EXP1` and `EXP0` to the ROM's High ROM disable, so a cartridge can take `$C000–$FFFF`. | Open, no shunts. | Fit two shunts on J2, or bridge JP1 and JP2, in a COB that takes cartridges. Leave them open to keep `EXP0` and `EXP1` free (see *Extra pins*). |  |
 | 1.0, 1.1 | J3, JP3 | ROM write: joins the ROM's `/WE` to the bus's write strobe, so a program can write the EEPROM in circuit. | Open, no shunt. | Leave it open: R2 holds `/WE` high, and the ROM can't be overwritten by mistake. Fit a shunt on J3, or bridge JP3, only to write the ROM in circuit. |  |
+
+**Paddle Helper**
+
+| Rev | Jumper | What it's for | As shipped | What to do | Needed |
+|---|---|---|---|---|---|
+| 1.1 | J4, J5 | Which chip reads each paddle: J4 for paddle X, J5 for paddle Y. | No shunts. | Fit one shunt on each. Beside `SID`, pins 1 and 2, the SID reads the paddle through J3. Beside `328`, pins 2 and 3, the ATmega328 reads it for a GPIO port. With no shunt, nothing reads the paddle. | To run |
 
 **RAM Card**
 

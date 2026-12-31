@@ -209,6 +209,16 @@
  },
  {
   "repo": "COB",
+  "board": "Paddle Helper",
+  "revs": [
+   "1.1"
+  ],
+  "category": "not used",
+  "reason": "Your own software reads the paddles: the BIOS has no paddle support. On a GPIO port it takes the place of the Keyboard Encoder Helper or a joystick there.",
+  "source": "Schematic; BIOS 1.x and 2.x `Kernal.asm`"
+ },
+ {
+  "repo": "COB",
   "board": "PS2 Helper",
   "revs": [
    "1.0",

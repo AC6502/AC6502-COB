@@ -9,7 +9,7 @@ GROUPS = [
     ('The I/O cards the BIOS uses', ['RTC Card', 'RTC Adapter', 'Storage Card', 'Storage Card Pro', 'Serial Card',
                                      'Serial Card Pro', 'GPIO Card', 'Sound Card', 'Video Card', 'VGA Card']),
     ('Other cards', ['LCD Card', 'Blinkenlights Card', 'Prototype Card']),
-    ('Helpers', ['Keyboard Encoder Helper', 'PS2 Helper', 'Keyboard Helper', 'Joystick Helper', 'GPIO Helper',
+    ('Helpers', ['Keyboard Encoder Helper', 'PS2 Helper', 'Keyboard Helper', 'Joystick Helper', 'Paddle Helper', 'GPIO Helper',
                  'GPIO Breadboard Helper', 'Clock Helper', 'DB25 Helper', 'Breadboard Helper', 'Mega Helper', 'VERA Helper']),
 ]
 OWN_TOP = 'Mount it with its own Rev 1.0 top and enclosure: Rev 1.1 moved the holes'
@@ -48,6 +48,7 @@ NEEDS = {
     ('PS2 Helper', '1.0'): OWN_TOP + '. Change 12 is optional', ('PS2 Helper', '1.1'): 'Nothing by hand',
     ('Keyboard Helper', '1.0'): 'Nothing', ('Keyboard Helper', '1.1'): 'Nothing by hand',
     ('Joystick Helper', '1.0'): OWN_TOP, ('Joystick Helper', '1.1'): 'Nothing by hand',
+    ('Paddle Helper', '1.1'): 'Nothing by hand. Never made, and its firmware isn\'t written yet: only the SID can read the paddles',
     ('GPIO Helper', '1.0'): OWN_TOP, ('GPIO Helper', '1.1'): 'Nothing by hand',
     ('GPIO Breadboard Helper', '1.0'): 'Nothing', ('GPIO Breadboard Helper', '1.1'): 'Nothing by hand',
     ('Clock Helper', '1.0'): OWN_TOP, ('Clock Helper', '1.1'): 'Nothing by hand',

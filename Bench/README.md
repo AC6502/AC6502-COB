@@ -25,5 +25,6 @@ adds the pointers ([forge's `bench/README.md`](https://github.com/AC6502/AC6502-
 | Folder | What it holds |
 |---|---|
 | `logs/2026-11-23-as-built/` | The read fault as built, by supply: one folder a setup, each with `SOAK.md`, every run's text and summary, the runner's log and `serial.raw`, and the void start |
+| `logs/2027-01-01-cob-2mhz/` | The COB at 2 MHz with the Hitachi: `romreads` and `ramwrites`, both clean |
 
 Only plain text goes in git. The EEPROM and ATmega reads stay on the bench machine.

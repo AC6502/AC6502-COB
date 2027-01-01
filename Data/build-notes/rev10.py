@@ -24,7 +24,7 @@ PARTS = [
     ['Video Card U1, C1, C2', 'TMS9918A, from eBay; 33 pF', 'The TMS9918A is out of production; the VGA Card is the recommended alternative. C1 and C2 are 32 or 33 pF.'],
     ['PS2 Helper U1', 'MT8808, from eBay', 'Out of production. The Keyboard Encoder Helper is the recommended way to take a keyboard.'],
     ['RTC Card BT1', 'CR2032 holder', 'The tested cards\' BAT-HLD-001-THM is obsolete; the parts list orders its listed continuation.'],
-    ['Backplane Pro, Clock Card', 'A 1 MHz oscillator can', 'Serial is tested at 1 MHz. A faster can is at the builder\'s risk.'],
+    ['Backplane Pro, Clock Card', 'A 1 MHz oscillator can', 'Serial is tested at 1 MHz. A faster can is at the builder\'s risk. With the Serial Card and the Hitachi RAM, the COB Rev 1.0 ran our tests clean at 2 MHz.'],
 ]
 
 

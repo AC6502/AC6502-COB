@@ -8,6 +8,22 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 ---
 
+## 2027-01-01 · The COB at 2 MHz with the Hitachi and the good can
+<!-- bench session: logs/2027-01-01-cob-2mhz/ -->
+
+- **Machine:** COB: the Backplane Pro Rev 1.0, all five slots filled; the CPU Card Rev 1.0; the Memory Card Rev 1.0, the RAM and the BIOS; the Serial Card Rev 1.0; the GPIO Card Rev 1.0, nothing on its ports; the Sound Card Rev 1.0, with an ARMSID
+- **Parts:** The Memory Card's RAM: a Hitachi HM62256LP-70
+- **Supply:** USB-C through the Backplane Pro's own diode, D1, which is not bridged (owner): nominally about 4.6 V at VCC, not measured
+- **Jumpers and switches:** the I/O windows at the BIOS's: the Serial Card IO 5, the GPIO Card IO 6, the Sound Card IO 7; CTS EN on ground (owner)
+- **Clock:** 2 MHz, the unmarked (good) can, MCO-1510A TQG 9H, in the Backplane Pro's socket
+- **ROM:** BIOS 1.9 (SHA-256 0c33cdbf…)
+- **Program:** `romreads`, `ramwrites`
+- **Result**, run by run in order:
+  - `romreads` ×1: 0 failures (2mhz-run1)
+  - `ramwrites` ×1: 0 failures (2mhz-run1)
+- **Log:** [`logs/2027-01-01-cob-2mhz/`](logs/2027-01-01-cob-2mhz/), with the rules written before the runs in `NOTES.md`
+- **Conclusion:** the COB runs clean at 2 MHz with the Hitachi, its bus full, and its supply low: USB-C through D1, nominally about 4.6 V, where the CPU, the serial chip and the can are rated from 4.75 V. 1 MHz stays its clock. Closes issue #5.
+
 ## 2026-12-29 · The EEPROM to BIOS 1.9 before its release
 
 - **Machine:** no machine: the Memory Card's AT28C256, in the TL866II+.

@@ -25,7 +25,7 @@ PARTS = [
     ['Video Card U1, C1, C2', 'TMS9918A, from eBay; 33 pF', 'Out of production; the VGA Card is the recommended alternative.'],
     ['RTC Card U1, Y1', 'DS1511Y+, a DS1501YN+, or the RTC Adapter', 'Y1, the DS1501\'s 6 pF crystal, is fitted with any of them: lay its can flat on its pad. With a DS1501 or the adapter, keep the CR2032 in, and use BIOS 1.8 or later.'],
     ['Storage Card Pro', 'Its Pico 2 and flash, assembled', 'An SD card the stock BIOS takes for the Storage Card\'s CompactFlash card, with a built-in drive. Untested.'],
-    ['Backplane Pro, Clock Card', 'A 1 MHz oscillator can', 'Serial is tested at 1 MHz. A faster can is at the builder\'s risk.'],
+    ['Backplane Pro, Clock Card', 'A 1 MHz oscillator can', 'Serial is tested at 1 MHz. A faster can is at the builder\'s risk. With the Serial Card and the Hitachi RAM, the COB Rev 1.0 ran our tests clean at 2 MHz.'],
 ]
 
 

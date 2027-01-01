@@ -1,0 +1,46 @@
+{
+  "title": "The COB at 2 MHz with the Hitachi and the good can",
+  "machine": "COB",
+  "boards": [
+    {
+      "board": "Backplane Pro",
+      "rev": "1.0",
+      "repo": "COB",
+      "note": "all five slots filled"
+    },
+    {
+      "board": "CPU Card",
+      "rev": "1.0",
+      "repo": "COB"
+    },
+    {
+      "board": "Memory Card",
+      "rev": "1.0",
+      "repo": "COB",
+      "note": "the RAM and the BIOS"
+    },
+    {
+      "board": "Serial Card",
+      "rev": "1.0",
+      "repo": "COB"
+    },
+    {
+      "board": "GPIO Card",
+      "rev": "1.0",
+      "repo": "COB",
+      "note": "nothing on its ports"
+    },
+    {
+      "board": "Sound Card",
+      "rev": "1.0",
+      "repo": "COB",
+      "note": "with an ARMSID"
+    }
+  ],
+  "parts": "The Memory Card's RAM: a Hitachi HM62256LP-70",
+  "supply": "USB-C through the Backplane Pro's own diode, D1, which is not bridged (owner): nominally about 4.6 V at VCC, not measured",
+  "jumpers": "the I/O windows at the BIOS's: the Serial Card IO 5, the GPIO Card IO 6, the Sound Card IO 7; CTS EN on ground (owner)",
+  "clock": "2 MHz, the unmarked (good) can, MCO-1510A TQG 9H, in the Backplane Pro's socket",
+  "rom": "BIOS 1.9 (SHA-256 0c33cdbf…)",
+  "conclusion": "the COB runs clean at 2 MHz with the Hitachi, its bus full, and its supply low: USB-C through D1, nominally about 4.6 V, where the CPU, the serial chip and the can are rated from 4.75 V. 1 MHz stays its clock. Closes issue #5."
+}

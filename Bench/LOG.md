@@ -10,7 +10,7 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 ## 2026-12-29 · The EEPROM to BIOS 1.9 before its release
 
-- **Machine:** no machine: the CPU Card's AT28C256, in the TL866II+.
+- **Machine:** no machine: the Memory Card's AT28C256, in the TL866II+.
 - **Program:** `minipro`: read twice first, then written, verified, and read back twice.
 - **Result:** BIOS 1.8 (SHA-256 `0343d53e…`) → BIOS 1.9 before its release, SHA-256 `0c33cdbf…`, every
   read-back matching. It is the image the KIM Board passed the suite with the same day.
@@ -19,7 +19,7 @@ repository has a one-line pointer under *Sessions on other machines*. How the fo
 
 ## 2026-11-23 · The EEPROM to BIOS 1.8, and the Keyboard Encoder Helper's firmware
 
-- **Machine:** no machine: the CPU Card's AT28C256 and the Keyboard Encoder Helper's ATmega1284, each out of its
+- **Machine:** no machine: the Memory Card's AT28C256 and the Keyboard Encoder Helper's ATmega1284, each out of its
   socket, in the TL866II+.
 - **Program:** `minipro`: each written and verified; the EEPROM read back to its image twice, the ATmega three times.
 - **Result:** the EEPROM BIOS 1.6 → 1.8, SHA-256 `0343d53e…`. The ATmega (chip ID `1E9706`, fuses `ff/ff/ff`) from an

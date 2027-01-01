@@ -9,13 +9,13 @@ revision to make is in the [front README](../README.md#which-revision-to-make), 
 
 **`Hardware/Backplane/`** — Passive backplane providing 5 card slots with full bus interconnect across all slots.
 
-**`Hardware/Backplane Pro/`** — Enhanced backplane with integrated clock generation, reset circuitry, and power distribution plus 5 card slots. Rev 1.1 moves to entirely through-hole components and adds an onboard power switch and DC barrel jack input. Today's Rev 1.1 also removes the `RESB` pull-up, which the boards made as Rev 1.1, on sale now, still have (see the build notes in BOM.md). Use a center-positive 5 V supply: nothing on the board protects it from a reversed one. Every revision's oscillator can is 1 MHz, and serial is tested at 1 MHz. A faster can is at the builder's risk, though the COB Rev 1.0 ran our tests clean at 2 MHz, with the Serial Card and the Hitachi RAM (2027-01-01).
+**`Hardware/Backplane Pro/`** — Enhanced backplane with integrated clock generation, reset circuitry, and power distribution plus 5 card slots. Rev 1.1 moves to entirely through-hole components and adds an onboard power switch and DC barrel jack input. Today's Rev 1.1 also removes the `RESB` pull-up, which the boards made as Rev 1.1, on sale now, still have (see the build notes in BOM.md). Use a center-positive 5 V supply: nothing on the board protects it from a reversed one. Every revision's oscillator can is 1 MHz, and serial is tested at 1 MHz. A faster oscillator may not work in every build, though the COB Rev 1.0 ran our tests clean at 2 MHz, with the Serial Card and the Hitachi RAM (2027-01-01).
 
 **`Hardware/Backplane Helper/`** — Adds additional card slots to expand the total backplane configuration up to 12 slots.
 
 ## Cards
 
-**`Hardware/Clock Card/`** — The Backplane Pro's clock, reset and power on a card, so a COB can be built on the passive Backplane: a 1 MHz DIP-14 can oscillator to `PHI2` through a clock-enable header (so the Clock Helper's single-step and halt still work), the 555 power-on and push-button reset pulling `RESB` low through an NPN, and a 5 V barrel jack straight to `VCC`, for a center-positive supply only (a Rev 1.0 takes a wire link in place of D2; see the build notes in BOM.md). Serial is tested at 1 MHz, so a faster oscillator can is at the builder's risk, as on the Backplane Pro.
+**`Hardware/Clock Card/`** — The Backplane Pro's clock, reset and power on a card, so a COB can be built on the passive Backplane: a 1 MHz DIP-14 can oscillator to `PHI2` through a clock-enable header (so the Clock Helper's single-step and halt still work), the 555 power-on and push-button reset pulling `RESB` low through an NPN, and a 5 V barrel jack straight to `VCC`, for a center-positive supply only (a Rev 1.0 takes a wire link in place of D2; see the build notes in BOM.md). Serial is tested at 1 MHz, so a faster oscillator may not work in every build, as on the Backplane Pro.
 
 **`Hardware/CPU Card/`** — Hosts the 65C02 CPU in a card form factor for backplane-based COB systems. Its `EXP` header, J3, can jumper `EXP0` to VPB and `EXP1` to MLB. Leave those two positions open in a build that takes cartridges, because a cartridge grounds `EXP0` and `EXP1` (see [Extra pins](#extra-pins-exp0exp3-and-hrdb)).
 
@@ -34,13 +34,13 @@ Female DB-9 wired as **DCE**, so a straight-through cable reaches a PC. `DCD` an
 ground; `DTR` is not connected. The `CTS EN` jumper (J4) picks whether the ACIA's `CTS` comes from
 ground or from the cable — **ground is the default**, which leaves the transmitter always free to
 send. Serial is tested at 1 MHz, the speed of the oscillator can on the Backplane Pro and the Clock
-Card. A faster can is at the builder's risk, though the COB Rev 1.0 ran our tests clean at 2 MHz, with the Serial Card and the Hitachi RAM (2027-01-01).
+Card. A faster oscillator may not work in every build, though the COB Rev 1.0 ran our tests clean at 2 MHz, with the Serial Card and the Hitachi RAM (2027-01-01).
 
 **`Hardware/Serial Card Pro/`** — Enhanced serial card with full modem control signals (DTR, DCD, DSR).
 Male DB-9 wired as **DTE**, like a PC, so reaching a laptop needs a **null-modem** cable — unlike the
 plain Serial Card. `CTS`, `DSR` and `DTR` always reach the cable; the `DCD EN` jumper picks ground or
 the cable for `DCD` — **ground is the default**. Serial is tested at 1 MHz, the speed of the
-oscillator can on the Backplane Pro and the Clock Card. A faster can is at the builder's risk.
+oscillator can on the Backplane Pro and the Clock Card. A faster oscillator may not work in every build.
 
 **The handshake lines are not decoration.** On a real R6551, measured on a KIM in 2026: `CTS` high
 stops the transmitter dead, and `DCD` high stops the receiver and the arriving byte is lost. A card
@@ -296,7 +296,7 @@ Where a header needs a shunt, the board's BOM lists it.
 | 1.0, 1.1 | J3 | I/O window: one shunt picks the 1 KB window the board answers in. | No shunt. | Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card. | To run |
 | 1.0, 1.1 | J4 | `CTS`: where the ACIA's `CTS` comes from. | No shunt. | Fit the shunt on pins 2 and 3, ground, as the boards are built. On pins 1 and 2 it takes `CTS` from the cable, and a cable that doesn't assert it stops the transmitter. With no shunt the input floats, and serial may not work. | For serial |
 | 1.0, 1.1 | JP1 | Across D1, the diode in the R6551AP's interrupt line. | Bridged. | Leave it. The R6551AP's interrupt output is open-drain: it only pulls the line low, so the board works as shipped and D1 isn't needed. To fit a part that drives its interrupt high as well as low, such as a replacement of your own, cut JP1 so the interrupt goes through D1. |  |
-| 1.0, 1.1 | JP2, JP3 | Options for the ACIA's crystal: JP2 adds R1 (1M) across it, and JP3 adds C7 (22pF) to ground. | Both open. | Leave them open for the R6551AP, the part the cards are tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on 2026-11-11). A WDC W65C51 needs them closed too, but it's at the builder's risk: the stock BIOS doesn't work with it. |  |
+| 1.0, 1.1 | JP2, JP3 | Options for the ACIA's crystal: JP2 adds R1 (1M) across it, and JP3 adds C7 (22pF) to ground. | Both open. | Leave them open for the R6551AP, the part the cards are tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on 2026-11-11). A WDC W65C51 needs them closed too, but the stock BIOS doesn't work with it. |  |
 
 **Serial Card Pro**
 
@@ -305,7 +305,7 @@ Where a header needs a shunt, the board's BOM lists it.
 | 1.0, 1.1 | J3 | I/O window: one shunt picks the 1 KB window the board answers in. | No shunt. | Fit the shunt beside `$9000`: IO 5, where the BIOS looks for the Serial Card Pro. | To run |
 | 1.0, 1.1 | J4 | `DCD`: where the ACIA's `DCD` comes from. | No shunt. | Fit the shunt on pins 1 and 2, ground, as the boards are built. On pins 2 and 3 it takes `DCD` from the cable, and a cable that doesn't assert it stops the receiver. With no shunt the input floats, and serial may not work. | For serial |
 | 1.0, 1.1 | JP1 | Across D1, the diode in the R6551AP's interrupt line. | Bridged. | Leave it. The R6551AP's interrupt output is open-drain: it only pulls the line low, so the board works as shipped and D1 isn't needed. To fit a part that drives its interrupt high as well as low, such as a replacement of your own, cut JP1 so the interrupt goes through D1. |  |
-| 1.0, 1.1 | JP2, JP3 | Options for the ACIA's crystal: JP2 adds R1 (1M) across it, and JP3 adds C12 (22pF) to ground. | Both open. | Leave them open for the R6551AP, the part the cards are tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on 2026-11-11). A WDC W65C51 needs them closed too, but it's at the builder's risk: the stock BIOS doesn't work with it. |  |
+| 1.0, 1.1 | JP2, JP3 | Options for the ACIA's crystal: JP2 adds R1 (1M) across it, and JP3 adds C12 (22pF) to ground. | Both open. | Leave them open for the R6551AP, the part the cards are tested with. Close both for a Rockwell R65C51P1 or R65C51P2, whose oscillator won't start on the bare crystal (an R65C51P2 ran clean this way on 2026-11-11). A WDC W65C51 needs them closed too, but the stock BIOS doesn't work with it. |  |
 
 **Sound Card**
 
